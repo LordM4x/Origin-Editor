@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+
 interface FileNode {
     type: 'file';
     name: string;
@@ -12,9 +13,123 @@ interface DirectoryNode {
     path: string;
     children: Array<FileNode | DirectoryNode>;
 }
+/**
+ * Recursively gets all file paths from a directory.
+ * Returns an array of absolute file paths.
+ */
+export function getAllFilePaths(dir: string): string[] {
+    let results: string[] = [];
+    const list = fs.readdirSync(dir);
+    for (const file of list) {
+        const fullPath = path.join(dir, file);
+        const stat = fs.statSync(fullPath);
+        if (stat.isDirectory()) {
+            results = results.concat(getAllFilePaths(fullPath));
+        } else {
+            results.push(fullPath);
+        }
+    }
+    return results;
+}
+
+/**
+ * Gets all file paths from a specific list of file names within a directory (recursively).
+ * Returns an array of absolute file paths that match the given file names.
+ */
+export function getSpecificFilePaths(dir: string, fileNames: string[]): string[] {
+    let results: string[] = [];
+    const list = fs.readdirSync(dir);
+    for (const file of list) {
+        const fullPath = path.join(dir, file);
+        const stat = fs.statSync(fullPath);
+        if (stat.isDirectory()) {
+            results = results.concat(getSpecificFilePaths(fullPath, fileNames));
+        } else if (fileNames.includes(file)) {
+            results.push(fullPath);
+        }
+    }
+    return results;
+}
+
+/**
+ * Loads a datapack structure from a folder.
+ * Returns a DirectoryNode representing the folder structure.
+ */
+export function loadDatapackFromFolder(folderPath: string): DirectoryNode {
+    const name = path.basename(folderPath);
+    const node: DirectoryNode = {
+        type: 'directory',
+        name,
+        path: folderPath,
+        children: []
+    };
+    const entries = fs.readdirSync(folderPath);
+    for (const entry of entries) {
+        const entryPath = path.join(folderPath, entry);
+        const stat = fs.statSync(entryPath);
+        if (stat.isDirectory()) {
+            node.children.push(loadDatapackFromFolder(entryPath));
+        } else {
+            node.children.push({
+                type: 'file',
+                name: entry,
+                path: entryPath
+            });
+        }
+    }
+    return node;
+}
+
+/**
+ * Saves JSON data to the corresponding FileNode paths.
+ * Accepts a mapping of FileNode to data objects.
+ * Overwrites the files with the provided JSON data.
+ */
+export function saveJsonDataToFileNodes(fileDataMap: Map<FileNode, any>): void {
+    for (const [fileNode, data] of fileDataMap.entries()) {
+        writeJsonFile(fileNode.path, data);
+    }
+}
+
+/**
+ * Reads and parses a JSON file from a FileNode.
+ * Returns the parsed object, or throws if the file is not valid JSON.
+ */
+export function readJsonFileFromNode<T = any>(fileNode: FileNode): T {
+    return readJsonFile<T>(fileNode.path);
+}
+
+/**
+ * Writes an object as JSON to the given FileNode.
+ * Overwrites the file if it exists.
+ */
+export function writeJsonFileToNode(fileNode: FileNode, data: any): void {
+    writeJsonFile(fileNode.path, data);
+}
+export function saveJsonDataToFiles(fileDataMap: Record<string, any>): void {
+    for (const filePath in fileDataMap) {
+        writeJsonFile(filePath, fileDataMap[filePath]);
+    }
+}
 
 type DatapackNode = FileNode | DirectoryNode;
+/**
+ * Reads and parses a JSON file at the given path.
+ * Returns the parsed object, or throws if the file is not valid JSON.
+ */
+export function readJsonFile<T = any>(filePath: string): T {
+    const content = fs.readFileSync(filePath, 'utf-8');
+    return JSON.parse(content) as T;
+}
 
+/**
+ * Writes an object as JSON to the given file path.
+ * Overwrites the file if it exists.
+ */
+export function writeJsonFile(filePath: string, data: any): void {
+    const json = JSON.stringify(data, null, 2);
+    fs.writeFileSync(filePath, json, 'utf-8');
+}
 export class MinecraftDatapackStructure {
     static defaultStructure(): DirectoryNode {
         return {
@@ -68,26 +183,5 @@ export class MinecraftDatapackStructure {
             }
         }
         return results;
-    }
-}
-export default class Datapack {
-    constructor(private rootPath: string) {
-        this.fileStructure = this.getFileStructure(this.rootPath);
-    }
-
-    private fileStructure: Record<string, any>;
-
-    private getFileStructure(dir: string): Record<string, any> {
-        const structure: Record<string, any> = {};
-
-        fs.readdirSync(dir).forEach((file: string) => {
-            const fullPath = path.join(dir, file);
-            if (fs.statSync(fullPath).isDirectory()) {
-                structure[file] = this.getFileStructure(fullPath);
-            } else {
-                structure[file] = null;
-            }
-        });
-        return structure;
     }
 }

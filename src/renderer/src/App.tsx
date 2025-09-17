@@ -6,21 +6,11 @@ import icon from "./assets/Origins-Tool-logo.svg"
 const App: Component = () => {
 
   const onIconClicked = (): void => {
-    const fileInput = document.getElementById('fileInput') as HTMLInputElement
-
-    fileInput.click()
-
-    fileInput.onchange = () => {
-      if (fileInput.files?.length) {
-        const path = fileInput.files[0].webkitRelativePath
-        window.electron.ipcRenderer.send('directorySelected', path)
-      }
-    }
+    window.electron.ipcRenderer.send('openDirectoryDialog');
   }
 
   return (
        <>
-      <input type="file" id="fileInput" webkitdirectory style="display: none;" />
       <button onClick={onIconClicked} id="LogoButton">
         <img alt="logo" class="logo" src={icon} />
       </button>

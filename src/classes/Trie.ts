@@ -1,29 +1,25 @@
 class TrieNode {
   children: Map<string, TrieNode> = new Map();
-  isEndOfWord: boolean = false;
+  isEndOfWord = false;
+  words: string[] = []; // Store full identifiers here
 }
 
 class Trie {
   root = new TrieNode();
 
-  insert(word: string) {
+  insert(fullIdentifier: string) {
+    const [, id] = fullIdentifier.split(":");
     let node = this.root;
-    for (const char of word) {
+
+    for (const char of id) {
       if (!node.children.has(char)) {
         node.children.set(char, new TrieNode());
       }
       node = node.children.get(char)!;
     }
-    node.isEndOfWord = true;
-  }
 
-  searchPrefix(prefix: string): boolean {
-    let node = this.root;
-    for (const char of prefix) {
-      if (!node.children.has(char)) return false;
-      node = node.children.get(char)!;
-    }
-    return true;
+    node.isEndOfWord = true;
+    node.words.push(fullIdentifier); // keep full name
   }
 
   startsWith(prefix: string): string[] {
@@ -36,7 +32,7 @@ class Trie {
     }
 
     const depthFirstSearch = (n: TrieNode, path: string) => {
-      if (n.isEndOfWord) results.push(path);
+      if (n.isEndOfWord) results.push(...n.words);
       for (const [ch, child] of n.children.entries()) {
         depthFirstSearch(child, path + ch);
       }

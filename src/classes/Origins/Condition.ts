@@ -1126,3 +1126,55 @@ export type ItemCondition =
     | RelativeDurabilityItemCondition
     | SmeltableItemCondition;
 //#endregion
+
+//#redion Meta Conditions
+export enum MetaConditionType {
+    AND = "and",
+    CHANCE = "chance",
+    CONSTANT = "constant",
+    NOT = "not",
+    OR = "or"
+}
+
+export interface AndMetaCondition extends Condition<MetaConditionType.AND> {
+    type: MetaConditionType.AND;
+    conditions: Condition[];
+}
+
+export interface ChanceMetaCondition extends Condition<MetaConditionType.CHANCE> {
+    type: MetaConditionType.CHANCE;
+    chance: number;
+}
+
+export interface ConstantMetaCondition extends Condition<MetaConditionType.CONSTANT> {
+    type: MetaConditionType.CONSTANT;
+    value: boolean;
+}
+
+export interface NotMetaCondition extends Condition<MetaConditionType.NOT> {
+    type: MetaConditionType.NOT;
+    condition: Condition;
+}
+
+export interface OrMetaCondition extends Condition<MetaConditionType.OR> {
+    type: MetaConditionType.OR;
+    conditions: Condition[];
+}
+
+export type MetaCondition =
+    | AndMetaCondition
+    | ChanceMetaCondition
+    | ConstantMetaCondition
+    | NotMetaCondition
+    | OrMetaCondition;
+//#endregion
+
+export type AnyCondition =
+    | EntityCondition
+    | BiEntityCondition
+    | BlockCondition
+    | BiomeCondition
+    | DamageCondition
+    | FluidCondition
+    | MetaCondition
+    | ItemCondition;

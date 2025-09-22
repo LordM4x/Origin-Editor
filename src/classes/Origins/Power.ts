@@ -1,54 +1,589 @@
-import { EntityAction } from "./Action";
+import { BiEntityAction, EntityAction } from "./Action";
 import { Badge } from "./Badge";
-import { EntityGroup, MathOperation } from "./Common";
-import { BiEntityCondition, Condition, Condition, ItemCondition } from "./Condition";
+import { AttributeModifierTypes, EquipmentSlot, MathOperation } from "./Common";
+import { BiEntityCondition, BlockCondition, DamageCondition, EntityCondition, ItemCondition } from "./Condition";
 
-export enum PowerType {
-    ACTIVE_SELF = "active_self",
-    ACTIVE_TARGET = "active_target",
-    CONDITIONED_ATTRIBUTE = "conditioned_attribute",
-    DAMAGE_PROTECTION = "damage_protection",
-    EFFECT_IMMUNITY = "effect_immunity",
-    ELYTRA = "elytra",
-    ENTITY_GROUP = "entity_group",
-    INVULNERABILITY = "invulnerability",
-    MODIFY_BREEDING = "modify_breeding",
-    MODIFY_DAMAGE_DEALT = "modify_damage_dealt",
-    MODIFY_DAMAGE_TAKEN = "modify_damage_taken",
-    MODIFY_EXHAUSTION = "modify_exhaustion",
-    MODIFY_FALL_DAMAGE = "modify_fall_damage",
-    MODIFY_FOOD = "modify_food",
-    MODIFY_JUMP = "modify_jump",
-    MODIFY_PROJECTILE_DAMAGE = "modify_projectile_damage",
-    MODIFY_SWIM_SPEED = "modify_swim_speed",
-    MODIFY_XP_GAIN = "modify_xp_gain",
-    MULTIPLE = "multiple",
-    PARTICLE = "particle",
-    PREVENT_BLOCK_SELECTION = "prevent_block_selection",
-    PREVENT_ENTITY_REMOTE_USE = "prevent_entity_remote_use",
-    PREVENT_ENTITY_USE = "prevent_entity_use",
-    PREVENT_ITEM_USE = "prevent_item_use",
-    RESTRICT_ARMOR = "restrict_armor",
-    RESTRICT_INVENTORY = "restrict_inventory",
-    SELF_GLOW = "self_glow",
-    SHIELD = "shield",
-    SHOW_IN_TOOLTIP = "show_in_tooltip",
-    TARGET = "target",
-    TARGET_ACTION_ON_HIT = "target_action_on_hit",
-    TARGET_ACTION_WHEN_HIT = "target_action_when_hit",
-    TOGGLE = "toggle",
-    WALK_ON_FLUID = "walk_on_fluid",
-    ATTRIBUTE = "attribute",
-}
-
-export interface Power {
-    type: string;
+export interface Power<T extends string = string> {
+    type: T;
     name?: string;
     description?: string;
-    hidden?: boolean;
+    hidden: boolean;
+    loading_priority: number;
+    badges: Array<Badge>;
 }
 
-export interface ActiveSelfPower extends Power {
+//#region Regular Powers
+export enum PowerType {
+    ATTRIBUTE_MODIFY_TRANSFER = "attribute_modify_transfer",
+    ATTRIBUTE = "attribute",
+    BURN = "burn",
+    CLIMBING = "climbing",
+    CONDITIONED_ATTRIBUTE = "conditioned_attribute",
+    CONDITIONED_RESTRICT_ARMOR = "conditioned_restrict_armor",
+    COOLDOWN = "cooldown",
+    CREATIVE_FLIGHT = "creative_flight",
+    DAMAGE_OVER_TIME = "damage_over_time",
+    DISABLE_REGEN = "disable_regen",
+    EDIBLE_ITEM = "edible_item",
+    EFFECT_IMMUNITY = "effect_immunity",
+    ELYTRA_FLIGHT = "elytra_flight",
+    ENTITY_GLOW = "entity_glow",
+    ENTITY_GROUP = "entity_group",
+    ENTITY_SET = "entity_set",
+    EXHAUST = "exhaust",
+    FIRE_IMMUNITY = "fire_immunity",
+    FIRE_PROJECTILE = "fire_projectile",
+    FREEZE = "freeze",
+    GAME_EVENT_LISTENER = "game_event_listener",
+    GROUNDED = "grounded",
+    IGNORE_WATER = "ignore_water",
+    INVENTORY = "inventory",
+    INVISIBILITY = "invisibility",
+    INVULNERABILITY = "invulnerability",
+    ITEM_ON_ITEM = "item_on_item",
+    KEEP_INVENTORY = "keep_inventory",
+    LAUNCH = "launch",
+    LAVA_VISION = "lava_vision",
+    MODEL_COLOR = "model_color",
+    MULTIPLE = "multiple",
+    NIGHT_VISION = "night_vision",
+    OVERLAY = "overlay",
+    PARTICLE = "particle",
+    PHASING = "phasing",
+    RECIPE = "recipe",
+    REPLACE_LOOT_TABLE = "replace_loot_table",
+    RESOURCE = "resource",
+    RESTRICT_ARMOR = "restrict_armor",
+    SELF_GLOW = "self_glow",
+    SHADER = "shader",
+    SHAKING = "shaking",
+    SIMPLE = "simple",
+    STACKING_STATUS_EFFECT = "stacking_status_effect",
+    STARTING_EQUIPMENT = "starting_equipment",
+    STATUS_BAR_TEXTURE = "status_bar_texture",
+    SWIMMING = "swimming",
+    TOGGLE_NIGHT_VISION = "toggle_night_vision",
+    TOGGLE = "toggle",
+    TOOLTIP = "tooltip",
+    WALK_ON_FLUID = "walk_on_fluid"
+}
+
+export interface AttributeModifyTransferPower extends Power<PowerType.ATTRIBUTE_MODIFY_TRANSFER> {
+    type: PowerType.ATTRIBUTE_MODIFY_TRANSFER;
+    attribute: string;
+    modifier: {
+        operation: AttributeModifierTypes;
+        value: number;
+    };
+    source: {
+        name: string;
+        amount: number;
+        operation?: MathOperation;
+    };
+    condition?: EntityCondition;
+}
+
+export interface AttributePower extends Power<PowerType.ATTRIBUTE> {
+    type: PowerType.ATTRIBUTE;
+    modifier: {
+        attribute: string;
+        operation: AttributeModifierTypes;
+        value: number;
+    };
+}
+
+export interface BurnPower extends Power<PowerType.BURN> {
+    type: PowerType.BURN;
+    interval: number;
+    burn_duration: number;
+    condition?: EntityCondition;
+}
+
+export interface ClimbingPower extends Power<PowerType.CLIMBING> {
+    type: PowerType.CLIMBING;
+    condition?: EntityCondition;
+}
+
+export interface ConditionedAttributePower extends Power<PowerType.CONDITIONED_ATTRIBUTE> {
+    type: PowerType.CONDITIONED_ATTRIBUTE;
+    modifier: {
+        attribute: string;
+        operation: "addition" | "multiply_base" | "multiply_total";
+        value: number;
+    };
+    condition: EntityCondition;
+}
+
+export interface ConditionedRestrictArmorPower extends Power<PowerType.CONDITIONED_RESTRICT_ARMOR> {
+    type: PowerType.CONDITIONED_RESTRICT_ARMOR;
+    item_condition: ItemCondition;
+    condition: EntityCondition;
+}
+
+export interface CooldownPower extends Power<PowerType.COOLDOWN> {
+    type: PowerType.COOLDOWN;
+    cooldown: number;
+    power: string;
+}
+
+export interface CreativeFlightPower extends Power<PowerType.CREATIVE_FLIGHT> {
+    type: PowerType.CREATIVE_FLIGHT;
+}
+
+export interface DamageOverTimePower extends Power<PowerType.DAMAGE_OVER_TIME> {
+    type: PowerType.DAMAGE_OVER_TIME;
+    interval: number;
+    damage: number;
+    damage_source: string;
+    condition?: EntityCondition;
+}
+
+export interface DisableRegenPower extends Power<PowerType.DISABLE_REGEN> {
+    type: PowerType.DISABLE_REGEN;
+}
+
+export interface EdibleItemPower extends Power<PowerType.EDIBLE_ITEM> {
+    type: PowerType.EDIBLE_ITEM;
+    item: string;
+    action?: EntityAction;
+}
+
+export interface EffectImmunityPower extends Power<PowerType.EFFECT_IMMUNITY> {
+    type: PowerType.EFFECT_IMMUNITY;
+    effect: string;
+}
+
+export interface ElytraFlightPower extends Power<PowerType.ELYTRA_FLIGHT> {
+    type: PowerType.ELYTRA_FLIGHT;
+    texture_location: string;
+    render_elytra: boolean;
+}
+
+export interface EntityGlowPower extends Power<PowerType.ENTITY_GLOW> {
+    type: PowerType.ENTITY_GLOW;
+    condition: EntityCondition;
+    red: number;
+    green: number;
+    blue: number;
+}
+
+export interface EntityGroupPower extends Power<PowerType.ENTITY_GROUP> {
+    type: PowerType.ENTITY_GROUP;
+    group: string;
+}
+
+export interface EntitySetPower extends Power<PowerType.ENTITY_SET> {
+    type: PowerType.ENTITY_SET;
+    set: string;
+}
+
+export interface ExhaustPower extends Power<PowerType.EXHAUST> {
+    type: PowerType.EXHAUST;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface FireImmunityPower extends Power<PowerType.FIRE_IMMUNITY> {
+    type: PowerType.FIRE_IMMUNITY;
+}
+
+export interface FireProjectilePower extends Power<PowerType.FIRE_PROJECTILE> {
+    type: PowerType.FIRE_PROJECTILE;
+    entity_type: string;
+    tag?: string;
+    speed: number;
+    divergence: number;
+    cooldown: number;
+    key: {
+        key: string;
+    };
+}
+
+export interface FreezePower extends Power<PowerType.FREEZE> {
+    type: PowerType.FREEZE;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface GameEventListenerPower extends Power<PowerType.GAME_EVENT_LISTENER> {
+    type: PowerType.GAME_EVENT_LISTENER;
+    event: string;
+    action: EntityAction;
+}
+
+export interface GroundedPower extends Power<PowerType.GROUNDED> {
+    type: PowerType.GROUNDED;
+}
+
+export interface IgnoreWaterPower extends Power<PowerType.IGNORE_WATER> {
+    type: PowerType.IGNORE_WATER;
+}
+
+export interface InventoryPower extends Power<PowerType.INVENTORY> {
+    type: PowerType.INVENTORY;
+    title: string;
+    rows: number;
+    drop_on_death: boolean;
+}
+
+export interface InvisibilityPower extends Power<PowerType.INVISIBILITY> {
+    type: PowerType.INVISIBILITY;
+}
+
+export interface InvulnerabilityPower extends Power<PowerType.INVULNERABILITY> {
+    type: PowerType.INVULNERABILITY;
+    damage_condition: DamageCondition;
+}
+
+export interface ItemOnItemPower extends Power<PowerType.ITEM_ON_ITEM> {
+    type: PowerType.ITEM_ON_ITEM;
+    held_item_condition: ItemCondition;
+    other_item_condition: ItemCondition;
+    result: string;
+    result_slot: "held" | "other";
+    action?: EntityAction;
+}
+
+export interface KeepInventoryPower extends Power<PowerType.KEEP_INVENTORY> {
+    type: PowerType.KEEP_INVENTORY;
+}
+
+export interface LaunchPower extends Power<PowerType.LAUNCH> {
+    type: PowerType.LAUNCH;
+    velocity: number;
+    cooldown: number;
+    key: {
+        key: string;
+    };
+    condition?: EntityCondition;
+}
+
+export interface LavaVisionPower extends Power<PowerType.LAVA_VISION> {
+    type: PowerType.LAVA_VISION;
+    s: number;
+}
+
+export interface ModelColorPower extends Power<PowerType.MODEL_COLOR> {
+    type: PowerType.MODEL_COLOR;
+    red: number;
+    green: number;
+    blue: number;
+    alpha: number;
+}
+
+export interface MultiplePower extends Power<PowerType.MULTIPLE> {
+    type: PowerType.MULTIPLE;
+    powers: string[];
+}
+
+export interface NightVisionPower extends Power<PowerType.NIGHT_VISION> {
+    type: PowerType.NIGHT_VISION;
+    strength: number;
+}
+
+export interface OverlayPower extends Power<PowerType.OVERLAY> {
+    type: PowerType.OVERLAY;
+    texture: string;
+    condition?: EntityCondition;
+}
+
+export interface ParticlePower extends Power<PowerType.PARTICLE> {
+    type: PowerType.PARTICLE;
+    particle: string;
+    frequency: number;
+    count: number;
+    speed: number;
+    spread: [number, number, number];
+    condition?: EntityCondition;
+}
+
+export interface PhasingPower extends Power<PowerType.PHASING> {
+    type: PowerType.PHASING;
+    blacklist: Array<BlockCondition>;
+    render_type: "blindness" | "removed";
+}
+
+export interface RecipePower extends Power<PowerType.RECIPE> {
+    type: PowerType.RECIPE;
+    recipe: string;
+}
+
+export interface ReplaceLootTablePower extends Power<PowerType.REPLACE_LOOT_TABLE> {
+    type: PowerType.REPLACE_LOOT_TABLE;
+    entity: string;
+    table: string;
+}
+
+export interface ResourcePower extends Power<PowerType.RESOURCE> {
+    type: PowerType.RESOURCE;
+    min: number;
+    max: number;
+    start_value: number;
+    hud_render: {
+        should_render: boolean;
+        sprite_location?: string;
+        bar_index?: number;
+    };
+}
+
+export interface RestrictArmorPower extends Power<PowerType.RESTRICT_ARMOR> {
+    type: PowerType.RESTRICT_ARMOR;
+    item_condition: ItemCondition;
+}
+
+export interface SelfGlowPower extends Power<PowerType.SELF_GLOW> {
+    type: PowerType.SELF_GLOW;
+    condition: EntityCondition;
+    red: number;
+    green: number;
+    blue: number;
+}
+
+export interface ShaderPower extends Power<PowerType.SHADER> {
+    type: PowerType.SHADER;
+    shader: string;
+    condition?: EntityCondition;
+}
+
+export interface ShakingPower extends Power<PowerType.SHAKING> {
+    type: PowerType.SHAKING;
+    frequency: number;
+}
+
+export interface SimplePower extends Power<PowerType.SIMPLE> {
+    type: PowerType.SIMPLE;
+}
+
+export interface StackingStatusEffectPower extends Power<PowerType.STACKING_STATUS_EFFECT> {
+    type: PowerType.STACKING_STATUS_EFFECT;
+    effect: string;
+    duration: number;
+    max_stacks: number;
+    condition?: EntityCondition;
+}
+
+export interface StartingEquipmentPower extends Power<PowerType.STARTING_EQUIPMENT> {
+    type: PowerType.STARTING_EQUIPMENT;
+    stack: {
+        item: string;
+        amount?: number;
+        slot?: EquipmentSlot;
+    };
+}
+
+export interface StatusBarTexturePower extends Power<PowerType.STATUS_BAR_TEXTURE> {
+    type: PowerType.STATUS_BAR_TEXTURE;
+    texture: string;
+    condition?: EntityCondition;
+}
+
+export interface SwimmingPower extends Power<PowerType.SWIMMING> {
+    type: PowerType.SWIMMING;
+}
+
+export interface ToggleNightVisionPower extends Power<PowerType.TOGGLE_NIGHT_VISION> {
+    type: PowerType.TOGGLE_NIGHT_VISION;
+    strength: number;
+    key: {
+        key: string;
+    };
+}
+
+export interface TogglePower extends Power<PowerType.TOGGLE> {
+    type: PowerType.TOGGLE;
+    active_by_default: boolean;
+    key: {
+        key: string;
+    };
+}
+
+export interface TooltipPower extends Power<PowerType.TOOLTIP> {
+    type: PowerType.TOOLTIP;
+    item_condition: ItemCondition;
+    text: string;
+}
+
+export interface WalkOnFluidPower extends Power<PowerType.WALK_ON_FLUID> {
+    type: PowerType.WALK_ON_FLUID;
+    fluid: string;
+    condition?: EntityCondition;
+}
+
+export type RegularPower =
+    | AttributeModifyTransferPower
+    | AttributePower
+    | BurnPower
+    | ClimbingPower
+    | ConditionedAttributePower
+    | ConditionedRestrictArmorPower
+    | CooldownPower
+    | CreativeFlightPower
+    | DamageOverTimePower
+    | DisableRegenPower
+    | EdibleItemPower
+    | EffectImmunityPower
+    | ElytraFlightPower
+    | EntityGlowPower
+    | EntityGroupPower
+    | EntitySetPower
+    | ExhaustPower
+    | FireImmunityPower
+    | FireProjectilePower
+    | FreezePower
+    | GameEventListenerPower
+    | GroundedPower
+    | IgnoreWaterPower
+    | InventoryPower
+    | InvisibilityPower
+    | InvulnerabilityPower
+    | ItemOnItemPower
+    | KeepInventoryPower
+    | LaunchPower
+    | LavaVisionPower
+    | ModelColorPower
+    | MultiplePower
+    | NightVisionPower
+    | OverlayPower
+    | ParticlePower
+    | PhasingPower
+    | RecipePower
+    | ReplaceLootTablePower
+    | ResourcePower
+    | RestrictArmorPower
+    | SelfGlowPower
+    | ShaderPower
+    | ShakingPower
+    | SimplePower
+    | StackingStatusEffectPower
+    | StartingEquipmentPower
+    | StatusBarTexturePower
+    | SwimmingPower
+    | ToggleNightVisionPower
+    | TogglePower
+    | TooltipPower
+    | WalkOnFluidPower;
+//#endregion
+
+//# Action-Related Powers
+export enum PowerType {
+    ACTION_ON_BEING_USED = "action_on_being_used",
+    ACTION_ON_BLOCK_BREAK = "action_on_block_break",
+    ACTION_ON_BLOCK_PLACE = "action_on_block_place",
+    ACTION_ON_BLOCK_USE = "action_on_block_use",
+    ACTION_ON_CALLBACK = "action_on_callback",
+    ACTION_ON_DEATH = "action_on_death",
+    ACTION_ON_ENTITY_USE = "action_on_entity_use",
+    ACTION_ON_HIT = "action_on_hit",
+    ACTION_ON_ITEM_PICKUP = "action_on_item_pickup",
+    ACTION_ON_ITEM_USE = "action_on_item_use",
+    ACTION_ON_LAND = "action_on_land",
+    ACTION_ON_WAKE_UP = "action_on_wake_up",
+    ACTION_OVER_TIME = "action_over_time",
+    ACTION_WHEN_DAMAGE_TAKEN = "action_when_damage_taken",
+    ACTION_WHEN_HIT = "action_when_hit",
+    ACTIVE_SELF = "active_self",
+    ATTACKER_ACTION_WHEN_HIT = "attacker_action_when_hit",
+    SELF_ACTION_ON_HIT = "self_action_on_hit",
+    SELF_ACTION_ON_KILL = "self_action_on_kill",
+    SELF_ACTION_WHEN_HIT = "self_action_when_hit",
+    TARGET_ACTION_ON_HIT = "target_action_on_hit"
+}
+
+export interface ActionOnBeingUsedPower extends Power<PowerType.ACTION_ON_BEING_USED> {
+    type: PowerType.ACTION_ON_BEING_USED;
+    entity_condition: EntityCondition;
+    bientity_action: BiEntityAction;
+}
+
+export interface ActionOnBlockBreakPower extends Power<PowerType.ACTION_ON_BLOCK_BREAK> {
+    type: PowerType.ACTION_ON_BLOCK_BREAK;
+    block_condition: BlockCondition;
+    entity_action: EntityAction;
+}
+
+export interface ActionOnBlockPlacePower extends Power<PowerType.ACTION_ON_BLOCK_PLACE> {
+    type: PowerType.ACTION_ON_BLOCK_PLACE;
+    block_condition: BlockCondition;
+    entity_action: EntityAction;
+}
+
+export interface ActionOnBlockUsePower extends Power<PowerType.ACTION_ON_BLOCK_USE> {
+    type: PowerType.ACTION_ON_BLOCK_USE;
+    block_condition: BlockCondition;
+    entity_action: EntityAction;
+}
+
+export interface ActionOnCallbackPower extends Power<PowerType.ACTION_ON_CALLBACK> {
+    type: PowerType.ACTION_ON_CALLBACK;
+    entity_action: EntityAction;
+    execute_chosen_when_orb?: boolean;
+}
+
+export interface ActionOnDeathPower extends Power<PowerType.ACTION_ON_DEATH> {
+    type: PowerType.ACTION_ON_DEATH;
+    entity_action: EntityAction;
+}
+
+export interface ActionOnEntityUsePower extends Power<PowerType.ACTION_ON_ENTITY_USE> {
+    type: PowerType.ACTION_ON_ENTITY_USE;
+    entity_condition: EntityCondition;
+    bientity_action: BiEntityAction;
+}
+
+export interface ActionOnHitPower extends Power<PowerType.ACTION_ON_HIT> {
+    type: PowerType.ACTION_ON_HIT;
+    entity_action: EntityAction;
+    cooldown: number;
+    target_condition?: BiEntityCondition;
+}
+
+export interface ActionOnItemPickupPower extends Power<PowerType.ACTION_ON_ITEM_PICKUP> {
+    type: PowerType.ACTION_ON_ITEM_PICKUP;
+    item_condition: ItemCondition;
+    entity_action: EntityAction;
+}
+
+export interface ActionOnItemUsePower extends Power<PowerType.ACTION_ON_ITEM_USE> {
+    type: PowerType.ACTION_ON_ITEM_USE;
+    item_condition: ItemCondition;
+    entity_action: EntityAction;
+}
+
+export interface ActionOnLandPower extends Power<PowerType.ACTION_ON_LAND> {
+    type: PowerType.ACTION_ON_LAND;
+    entity_action: EntityAction;
+}
+
+export interface ActionOnWakeUpPower extends Power<PowerType.ACTION_ON_WAKE_UP> {
+    type: PowerType.ACTION_ON_WAKE_UP;
+    entity_action: EntityAction;
+}
+
+export interface ActionOverTimePower extends Power<PowerType.ACTION_OVER_TIME> {
+    type: PowerType.ACTION_OVER_TIME;
+    interval: number;
+    entity_action: EntityAction;
+    condition?: EntityCondition;
+}
+
+export interface ActionWhenDamageTakenPower extends Power<PowerType.ACTION_WHEN_DAMAGE_TAKEN> {
+    type: PowerType.ACTION_WHEN_DAMAGE_TAKEN;
+    entity_action: EntityAction;
+    damage_condition: DamageCondition;
+}
+
+export interface ActionWhenHitPower extends Power<PowerType.ACTION_WHEN_HIT> {
+    type: PowerType.ACTION_WHEN_HIT;
+    entity_action: EntityAction;
+    cooldown: number;
+    target_condition?: BiEntityCondition;
+}
+
+export interface ActiveSelfPower extends Power<PowerType.ACTIVE_SELF> {
     type: PowerType.ACTIVE_SELF;
     entity_action: EntityAction;
     cooldown: number;
@@ -57,217 +592,33 @@ export interface ActiveSelfPower extends Power {
     };
 }
 
-export interface ActiveTargetPower extends Power {
-    type: PowerType.ACTIVE_TARGET;
+export interface AttackerActionWhenHitPower extends Power<PowerType.ATTACKER_ACTION_WHEN_HIT> {
+    type: PowerType.ATTACKER_ACTION_WHEN_HIT;
     entity_action: EntityAction;
-    target_condition: BiEntityCondition;
     cooldown: number;
-    key: {
-        key: string;
-    };
+    damage_condition: DamageCondition;
 }
 
-export interface AttributePower extends Power {
-    type: PowerType.ATTRIBUTE;
-    modifier: {
-        attribute: string;
-        operation: "addition" | "multiply_base" | "multiply_total";
-        value: number;
-    };
+export interface SelfActionOnHitPower extends Power<PowerType.SELF_ACTION_ON_HIT> {
+    type: PowerType.SELF_ACTION_ON_HIT;
+    entity_action: EntityAction;
+    cooldown: number;
 }
 
-export interface ConditionedAttributePower extends Power {
-    type: PowerType.CONDITIONED_ATTRIBUTE;
-    modifier: AttributePower["modifier"];
-    condition: Condition;
-}
-
-export interface DamageProtectionPower extends Power {
-    type: PowerType.DAMAGE_PROTECTION;
-    damage_condition: {
-        type: string;
-    };
-    protection: number;
-}
-
-export interface EffectImmunityPower extends Power {
-    type: PowerType.EFFECT_IMMUNITY;
-    effect: string;
-}
-
-export interface ElytraPower extends Power {
-    type: PowerType.ELYTRA;
-    texture_location: string;
-    render_elytra: boolean;
-}
-
-export interface EntityGroupPower extends Power {
-    type: PowerType.ENTITY_GROUP;
-    group: EntityGroup;
-}
-
-export interface InvulnerabilityPower extends Power {
-    type: PowerType.INVULNERABILITY;
-    damage_condition: {
-        type: string;
-    };
-}
-
-export interface ModifyBreedingPower extends Power {
-    type: PowerType.MODIFY_BREEDING;
-    condition?: Condition;
-    item_condition?: ItemCondition;
-    result?: string;
-}
-
-export interface ModifyDamageDealtPower extends Power {
-    type: PowerType.MODIFY_DAMAGE_DEALT;
-    condition?: Condition;
-    modifier?: {
-        operation: MathOperation;
-        value: number;
-    };
+export interface SelfActionOnKillPower extends Power<PowerType.SELF_ACTION_ON_KILL> {
+    type: PowerType.SELF_ACTION_ON_KILL;
+    entity_action: EntityAction;
     target_condition?: BiEntityCondition;
 }
 
-export interface ModifyDamageTakenPower extends Power {
-    type: PowerType.MODIFY_DAMAGE_TAKEN;
-    condition?: Condition;
-    modifier?: {
-        operation: MathOperation;
-        value: number;
-    };
-    damage_condition?: {
-        type: string;
-    };
-}
-
-export interface ModifyExhaustionPower extends Power {
-    type: PowerType.MODIFY_EXHAUSTION;
-    modifier: {
-        operation: MathOperation;
-        value: number;
-    };
-}
-
-export interface ModifyFallDamagePower extends Power {
-    type: PowerType.MODIFY_FALL_DAMAGE;
-    modifier: {
-        operation: MathOperation;
-        value: number;
-    };
-}
-
-export interface ModifyFoodPower extends Power {
-    type: PowerType.MODIFY_FOOD;
+export interface SelfActionWhenHitPower extends Power<PowerType.SELF_ACTION_WHEN_HIT> {
+    type: PowerType.SELF_ACTION_WHEN_HIT;
     entity_action: EntityAction;
-    condition: Condition;
+    cooldown: number;
+    damage_condition: DamageCondition;
 }
 
-export interface ModifyJumpPower extends Power {
-    type: PowerType.MODIFY_JUMP;
-    modifier: {
-        operation: MathOperation;
-        value: number;
-    };
-}
-
-export interface ModifyProjectileDamagePower extends Power {
-    type: PowerType.MODIFY_PROJECTILE_DAMAGE;
-    modifier: {
-        operation: MathOperation;
-        value: number;
-    };
-    damage_condition?: {
-        type: string;
-    };
-}
-
-export interface ModifySwimSpeedPower extends Power {
-    type: PowerType.MODIFY_SWIM_SPEED;
-    modifier: {
-        operation: MathOperation;
-        value: number;
-    };
-}
-
-export interface ModifyXpGainPower extends Power {
-    type: PowerType.MODIFY_XP_GAIN;
-    modifier: {
-        operation: MathOperation;
-        value: number;
-    };
-}
-
-export interface MultiplePower extends Power {
-    type: PowerType.MULTIPLE;
-    powers: string[];
-}
-
-export interface ParticlePower extends Power {
-    type: PowerType.PARTICLE;
-    particle: string;
-    count: number;
-    speed: number;
-    spread: [number, number, number];
-    condition: Condition;
-}
-
-export interface PreventBlockSelectionPower extends Power {
-    type: PowerType.PREVENT_BLOCK_SELECTION;
-    block_condition: BlockCondition;
-}
-
-export interface PreventEntityRemoteUsePower extends Power {
-    type: PowerType.PREVENT_ENTITY_REMOTE_USE;
-    entity_condition: Condition;
-}
-
-export interface PreventEntityUsePower extends Power {
-    type: PowerType.PREVENT_ENTITY_USE;
-    entity_condition: Condition;
-}
-
-export interface PreventItemUsePower extends Power {
-    type: PowerType.PREVENT_ITEM_USE;
-    item_condition: ItemCondition;
-}
-
-export interface RestrictArmorPower extends Power {
-    type: PowerType.RESTRICT_ARMOR;
-    item_condition: ItemCondition;
-}
-
-export interface RestrictInventoryPower extends Power {
-    type: PowerType.RESTRICT_INVENTORY;
-    item_condition: ItemCondition;
-}
-
-export interface SelfGlowPower extends Power {
-    type: PowerType.SELF_GLOW;
-    condition: Condition;
-    red: number;
-    green: number;
-    blue: number;
-}
-
-export interface ShieldPower extends Power {
-    type: PowerType.SHIELD;
-    texture_location: string;
-    draw_condition: Condition;
-}
-
-export interface ShowInTooltipPower extends Power {
-    type: PowerType.SHOW_IN_TOOLTIP;
-}
-
-export interface TargetPower extends Power {
-    type: PowerType.TARGET;
-    condition: BiEntityCondition;
-    action: EntityAction;
-}
-
-export interface TargetActionOnHitPower extends Power {
+export interface TargetActionOnHitPower extends Power<PowerType.TARGET_ACTION_ON_HIT> {
     type: PowerType.TARGET_ACTION_ON_HIT;
     entity_action: EntityAction;
     cooldown: number;
@@ -278,62 +629,417 @@ export interface TargetActionOnHitPower extends Power {
     };
 }
 
-export interface TargetActionWhenHitPower extends Power {
-    type: PowerType.TARGET_ACTION_WHEN_HIT;
-    entity_action: EntityAction;
-    cooldown: number;
-    damage_condition: {
-        type: string;
-    };
-}
-
-export interface TogglePower extends Power {
-    type: PowerType.TOGGLE;
-    active_by_default: boolean;
-    key: {
-        key: string;
-    };
-}
-
-export interface WalkOnFluidPower extends Power {
-    type: PowerType.WALK_ON_FLUID;
-    fluid: string;
-    condition: Condition;
-}
-
-export type OriginPower =
+export type ActionPower =
+    | ActionOnBeingUsedPower
+    | ActionOnBlockBreakPower
+    | ActionOnBlockPlacePower
+    | ActionOnBlockUsePower
+    | ActionOnCallbackPower
+    | ActionOnDeathPower
+    | ActionOnEntityUsePower
+    | ActionOnHitPower
+    | ActionOnItemPickupPower
+    | ActionOnItemUsePower
+    | ActionOnLandPower
+    | ActionOnWakeUpPower
+    | ActionOverTimePower
+    | ActionWhenDamageTakenPower
+    | ActionWhenHitPower
     | ActiveSelfPower
-    | ActiveTargetPower
-    | AttributePower
-    | ConditionedAttributePower
-    | DamageProtectionPower
-    | EffectImmunityPower
-    | ElytraPower
-    | EntityGroupPower
-    | InvulnerabilityPower
-    | ModifyBreedingPower
+    | AttackerActionWhenHitPower
+    | SelfActionOnHitPower
+    | SelfActionOnKillPower
+    | SelfActionWhenHitPower
+    | TargetActionOnHitPower;
+//#endregion
+
+//#region Modifying Powers
+export enum PowerType {
+    MODIFY_AIR_SPEED = "modify_air_speed",
+    MODIFY_ATTRIBUTE = "modify_attribute",
+    MODIFY_BLOCK_RENDER = "modify_block_render",
+    MODIFY_BREAK_SPEED = "modify_break_speed",
+    MODIFY_CAMERA_SUBMERSION = "modify_camera_submersion",
+    MODIFY_CRAFTING = "modify_crafting",
+    MODIFY_DAMAGE_DEALT = "modify_damage_dealt",
+    MODIFY_DAMAGE_TAKEN = "modify_damage_taken",
+    MODIFY_ENCHANTMENT_LEVEL = "modify_enchantment_level",
+    MODIFY_EXHAUSTION = "modify_exhaustion",
+    MODIFY_FALLING = "modify_falling",
+    MODIFY_FLUID_RENDER = "modify_fluid_render",
+    MODIFY_FOOD = "modify_food",
+    MODIFY_GRINDSTONE = "modify_grindstone",
+    MODIFY_HARVEST = "modify_harvest",
+    MODIFY_HEALING = "modify_healing",
+    MODIFY_INSOMNIA_TICKS = "modify_insomnia_ticks",
+    MODIFY_JUMP = "modify_jump",
+    MODIFY_LAVA_SPEED = "modify_lava_speed",
+    MODIFY_PLAYER_SPAWN = "modify_player_spawn",
+    MODIFY_PROJECTILE_DAMAGE = "modify_projectile_damage",
+    MODIFY_SLIPPERINESS = "modify_slipperiness",
+    MODIFY_STATUS_EFFECT_AMPLIFIER = "modify_status_effect_amplifier",
+    MODIFY_STATUS_EFFECT_DURATION = "modify_status_effect_duration",
+    MODIFY_SWIM_SPEED = "modify_swim_speed",
+    MODIFY_VELOCITY = "modify_velocity",
+    MODIFY_XP_GAIN = "modify_xp_gain"
+}
+
+export interface ModifyAirSpeedPower extends Power<PowerType.MODIFY_AIR_SPEED> {
+    type: PowerType.MODIFY_AIR_SPEED;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyAttributePower extends Power<PowerType.MODIFY_ATTRIBUTE> {
+    type: PowerType.MODIFY_ATTRIBUTE;
+    attribute: string;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+    condition?: EntityCondition;
+}
+
+export interface ModifyBlockRenderPower extends Power<PowerType.MODIFY_BLOCK_RENDER> {
+    type: PowerType.MODIFY_BLOCK_RENDER;
+    block_condition: BlockCondition;
+    visible: boolean;
+}
+
+export interface ModifyBreakSpeedPower extends Power<PowerType.MODIFY_BREAK_SPEED> {
+    type: PowerType.MODIFY_BREAK_SPEED;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+    block_condition?: BlockCondition;
+}
+
+export interface ModifyCameraSubmersionPower extends Power<PowerType.MODIFY_CAMERA_SUBMERSION> {
+    type: PowerType.MODIFY_CAMERA_SUBMERSION;
+    fluid: string;
+    visible: boolean;
+}
+
+export interface ModifyCraftingPower extends Power<PowerType.MODIFY_CRAFTING> {
+    type: PowerType.MODIFY_CRAFTING;
+    recipe: string;
+    result: string;
+}
+
+export interface ModifyDamageDealtPower extends Power<PowerType.MODIFY_DAMAGE_DEALT> {
+    type: PowerType.MODIFY_DAMAGE_DEALT;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+    condition?: EntityCondition;
+    target_condition?: BiEntityCondition;
+}
+
+export interface ModifyDamageTakenPower extends Power<PowerType.MODIFY_DAMAGE_TAKEN> {
+    type: PowerType.MODIFY_DAMAGE_TAKEN;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+    condition?: EntityCondition;
+    damage_condition?: DamageCondition;
+}
+
+export interface ModifyEnchantmentLevelPower extends Power<PowerType.MODIFY_ENCHANTMENT_LEVEL> {
+    type: PowerType.MODIFY_ENCHANTMENT_LEVEL;
+    enchantment: string;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyExhaustionPower extends Power<PowerType.MODIFY_EXHAUSTION> {
+    type: PowerType.MODIFY_EXHAUSTION;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyFallingPower extends Power<PowerType.MODIFY_FALLING> {
+    type: PowerType.MODIFY_FALLING;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+    condition?: EntityCondition;
+}
+
+export interface ModifyFluidRenderPower extends Power<PowerType.MODIFY_FLUID_RENDER> {
+    type: PowerType.MODIFY_FLUID_RENDER;
+    fluid: string;
+    visible: boolean;
+}
+
+export interface ModifyFoodPower extends Power<PowerType.MODIFY_FOOD> {
+    type: PowerType.MODIFY_FOOD;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+    condition?: EntityCondition;
+}
+
+export interface ModifyGrindstonePower extends Power<PowerType.MODIFY_GRINDSTONE> {
+    type: PowerType.MODIFY_GRINDSTONE;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyHarvestPower extends Power<PowerType.MODIFY_HARVEST> {
+    type: PowerType.MODIFY_HARVEST;
+    block_condition: BlockCondition;
+    allowed: boolean;
+}
+
+export interface ModifyHealingPower extends Power<PowerType.MODIFY_HEALING> {
+    type: PowerType.MODIFY_HEALING;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyInsomniaTicksPower extends Power<PowerType.MODIFY_INSOMNIA_TICKS> {
+    type: PowerType.MODIFY_INSOMNIA_TICKS;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyJumpPower extends Power<PowerType.MODIFY_JUMP> {
+    type: PowerType.MODIFY_JUMP;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyLavaSpeedPower extends Power<PowerType.MODIFY_LAVA_SPEED> {
+    type: PowerType.MODIFY_LAVA_SPEED;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyPlayerSpawnPower extends Power<PowerType.MODIFY_PLAYER_SPAWN> {
+    type: PowerType.MODIFY_PLAYER_SPAWN;
+    dimension: string;
+    structure?: string;
+    biome?: string;
+}
+
+export interface ModifyProjectileDamagePower extends Power<PowerType.MODIFY_PROJECTILE_DAMAGE> {
+    type: PowerType.MODIFY_PROJECTILE_DAMAGE;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+    damage_condition?: DamageCondition;
+}
+
+export interface ModifySlipperinessPower extends Power<PowerType.MODIFY_SLIPPERINESS> {
+    type: PowerType.MODIFY_SLIPPERINESS;
+    block_condition: BlockCondition;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyStatusEffectAmplifierPower extends Power<PowerType.MODIFY_STATUS_EFFECT_AMPLIFIER> {
+    type: PowerType.MODIFY_STATUS_EFFECT_AMPLIFIER;
+    effect: string;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyStatusEffectDurationPower extends Power<PowerType.MODIFY_STATUS_EFFECT_DURATION> {
+    type: PowerType.MODIFY_STATUS_EFFECT_DURATION;
+    effect: string;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifySwimSpeedPower extends Power<PowerType.MODIFY_SWIM_SPEED> {
+    type: PowerType.MODIFY_SWIM_SPEED;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyVelocityPower extends Power<PowerType.MODIFY_VELOCITY> {
+    type: PowerType.MODIFY_VELOCITY;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export interface ModifyXpGainPower extends Power<PowerType.MODIFY_XP_GAIN> {
+    type: PowerType.MODIFY_XP_GAIN;
+    modifier: {
+        operation: MathOperation;
+        value: number;
+    };
+}
+
+export type ModifyPower =
+    | ModifyAirSpeedPower
+    | ModifyAttributePower
+    | ModifyBlockRenderPower
+    | ModifyBreakSpeedPower
+    | ModifyCameraSubmersionPower
+    | ModifyCraftingPower
     | ModifyDamageDealtPower
     | ModifyDamageTakenPower
+    | ModifyEnchantmentLevelPower
     | ModifyExhaustionPower
-    | ModifyFallDamagePower
+    | ModifyFallingPower
+    | ModifyFluidRenderPower
     | ModifyFoodPower
+    | ModifyGrindstonePower
+    | ModifyHarvestPower
+    | ModifyHealingPower
+    | ModifyInsomniaTicksPower
     | ModifyJumpPower
+    | ModifyLavaSpeedPower
+    | ModifyPlayerSpawnPower
     | ModifyProjectileDamagePower
+    | ModifySlipperinessPower
+    | ModifyStatusEffectAmplifierPower
+    | ModifyStatusEffectDurationPower
     | ModifySwimSpeedPower
-    | ModifyXpGainPower
-    | MultiplePower
-    | ParticlePower
+    | ModifyVelocityPower
+    | ModifyXpGainPower;
+//#endregion
+
+//#region Preventing Powers
+ export enum PowerType {
+    PREVENT_BEING_USED = "prevent_being_used",
+    PREVENT_BLOCK_PLACE = "prevent_block_place",
+    PREVENT_BLOCK_SELECTION = "prevent_block_selection",
+    PREVENT_BLOCK_USE = "prevent_block_use",
+    PREVENT_DEATH = "prevent_death",
+    PREVENT_ELYTRA_FLIGHT = "prevent_elytra_flight",
+    PREVENT_ENTITY_COLLISION = "prevent_entity_collision",
+    PREVENT_ENTITY_RENDER = "prevent_entity_render",
+    PREVENT_ENTITY_USE = "prevent_entity_use",
+    PREVENT_FEATURE_RENDER = "prevent_feature_render",
+    PREVENT_GAME_EVENT = "prevent_game_event",
+    PREVENT_ITEM_PICKUP = "prevent_item_pickup",
+    PREVENT_ITEM_USE = "prevent_item_use",
+    PREVENT_SLEEP = "prevent_sleep",
+    PREVENT_SPRINTING = "prevent_sprinting"
+}
+
+export interface PreventBeingUsedPower extends Power<PowerType.PREVENT_BEING_USED> {
+    type: PowerType.PREVENT_BEING_USED;
+    entity_condition: EntityCondition;
+}
+
+export interface PreventBlockPlacePower extends Power<PowerType.PREVENT_BLOCK_PLACE> {
+    type: PowerType.PREVENT_BLOCK_PLACE;
+    block_condition: BlockCondition;
+}
+
+export interface PreventBlockSelectionPower extends Power<PowerType.PREVENT_BLOCK_SELECTION> {
+    type: PowerType.PREVENT_BLOCK_SELECTION;
+    block_condition: BlockCondition;
+}
+
+export interface PreventBlockUsePower extends Power<PowerType.PREVENT_BLOCK_USE> {
+    type: PowerType.PREVENT_BLOCK_USE;
+    block_condition: BlockCondition;
+}
+
+export interface PreventDeathPower extends Power<PowerType.PREVENT_DEATH> {
+    type: PowerType.PREVENT_DEATH;
+    damage_condition: DamageCondition;
+}
+
+export interface PreventElytraFlightPower extends Power<PowerType.PREVENT_ELYTRA_FLIGHT> {
+    type: PowerType.PREVENT_ELYTRA_FLIGHT;
+}
+
+export interface PreventEntityCollisionPower extends Power<PowerType.PREVENT_ENTITY_COLLISION> {
+    type: PowerType.PREVENT_ENTITY_COLLISION;
+    entity_condition: EntityCondition;
+}
+
+export interface PreventEntityRenderPower extends Power<PowerType.PREVENT_ENTITY_RENDER> {
+    type: PowerType.PREVENT_ENTITY_RENDER;
+    entity_condition: EntityCondition;
+}
+
+export interface PreventEntityUsePower extends Power<PowerType.PREVENT_ENTITY_USE> {
+    type: PowerType.PREVENT_ENTITY_USE;
+    entity_condition: EntityCondition;
+}
+
+export interface PreventFeatureRenderPower extends Power<PowerType.PREVENT_FEATURE_RENDER> {
+    type: PowerType.PREVENT_FEATURE_RENDER;
+    feature: string;
+}
+
+export interface PreventGameEventPower extends Power<PowerType.PREVENT_GAME_EVENT> {
+    type: PowerType.PREVENT_GAME_EVENT;
+    event: string;
+}
+
+export interface PreventItemPickupPower extends Power<PowerType.PREVENT_ITEM_PICKUP> {
+    type: PowerType.PREVENT_ITEM_PICKUP;
+    item_condition: ItemCondition;
+}
+
+export interface PreventItemUsePower extends Power<PowerType.PREVENT_ITEM_USE> {
+    type: PowerType.PREVENT_ITEM_USE;
+    item_condition: ItemCondition;
+}
+
+export interface PreventSleepPower extends Power<PowerType.PREVENT_SLEEP> {
+    type: PowerType.PREVENT_SLEEP;
+}
+
+export interface PreventSprintingPower extends Power<PowerType.PREVENT_SPRINTING> {
+    type: PowerType.PREVENT_SPRINTING;
+}
+
+export type PreventPower =
+    | PreventBeingUsedPower
+    | PreventBlockPlacePower
     | PreventBlockSelectionPower
-    | PreventEntityRemoteUsePower
+    | PreventBlockUsePower
+    | PreventDeathPower
+    | PreventElytraFlightPower
+    | PreventEntityCollisionPower
+    | PreventEntityRenderPower
     | PreventEntityUsePower
+    | PreventFeatureRenderPower
+    | PreventGameEventPower
+    | PreventItemPickupPower
     | PreventItemUsePower
-    | RestrictArmorPower
-    | RestrictInventoryPower
-    | SelfGlowPower
-    | ShieldPower
-    | ShowInTooltipPower
-    | TargetPower
-    | TargetActionOnHitPower
-    | TargetActionWhenHitPower
-    | TogglePower
-    | WalkOnFluidPower;
+    | PreventSleepPower
+    | PreventSprintingPower;
+//#endregion
+
+export type AnyPower = RegularPower | ActionPower | ModifyPower | PreventPower;

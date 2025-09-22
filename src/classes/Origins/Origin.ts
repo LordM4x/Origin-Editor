@@ -2,10 +2,10 @@ import { Advancement } from "./Advancement";
 import { Power } from "./Power";
 
 export class Origin {
-    powers: Array<Power>;
-    icon: string | null;
+    powers: Array<Power>; //List of powers granted by the origin
+    icon: string;
     unchoosable: boolean; //True if not choosable in the origin selection screen
-    private order: number | null; //Order in the origin selection screen
+    private order: number; //Order in the origin selection screen
     impact: number //between 0-3, 0 being the least impactful, 3 being the most impactful
     name: string; //Displayname of the Origin
     description: string; //Description of the Origin
@@ -14,9 +14,9 @@ export class Origin {
 
     constructor() {
         this.powers = [];
-        this.icon = null;
+        this.icon = "";
         this.unchoosable = false;
-        this.order = null;
+        this.order = -1;
         this.impact = 0;
         this.name = "";
         this.description = "";
@@ -38,12 +38,12 @@ export class Origin {
 
 export class Upgrade {
     advancement: Advancement; //Condition for the upgrade to be applied (Advancement Identifier is in the JSON)
-    origin: Origin; //The origin to upgrade to
+    origin: string; //The origin to upgrade to as identifier
     announcement: string; //Announcement message when the upgrade is applied
 
     constructor() {
         this.advancement = new Advancement();
-        this.origin = new Origin();
+        this.origin = "";
         this.announcement = "";
     }
 }

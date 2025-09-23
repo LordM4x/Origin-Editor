@@ -4,16 +4,26 @@ import solid from 'vite-plugin-solid'
 
 export default defineConfig({
   main: {
-    plugins: [externalizeDepsPlugin()]
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, './src'),
+        '@classes': path.resolve(__dirname, './src/classes'),
+      },
+    },
+    plugins: [externalizeDepsPlugin(), ],
   },
+  
   preload: {
     plugins: [externalizeDepsPlugin()]
   },
+  
   renderer: {
     resolve: {
       alias: {
-        '@renderer': path.resolve('src/renderer/src')
-      }
+        '@': path.resolve(__dirname, './src'),
+        '@classes': path.resolve(__dirname, './src/classes'),
+        '@renderer': path.resolve(__dirname, './src/renderer/src'),
+      },
     },
     plugins: [solid()],
     build: {

@@ -4,8 +4,9 @@
     "src/renderer/src/env.d.ts",
     "src/renderer/src/**/*",
     "src/renderer/src/**/*.tsx",
-    "src/preload/*.d.ts"
-, "src/classes/Datapack.ts"  ],
+    "src/preload/*.d.ts",
+    "src/classes/**/*"
+    ],
   "compilerOptions": {
     "composite": true,
     "jsxImportSource": "solid-js",
@@ -13,7 +14,8 @@
     "paths": {
       "@renderer/*": [
         "src/renderer/src/*"
-      ]
+      ],
+      "@classes/*": ["src/classes/*"]
     }
   }
 }

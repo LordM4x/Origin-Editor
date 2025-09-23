@@ -1,7 +1,7 @@
 import { app, shell, BrowserWindow, ipcMain, Menu, dialog } from 'electron'
 import path, { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import icon from '../../resources/Icon.png?asset'
+import { nativeImage } from 'electron';
 import fs from 'fs';
 import os from 'os';
 import EditorWindowManager from '../classes/EditorWindowManager';
@@ -10,6 +10,7 @@ import unzipper from 'unzipper';
 
 let mainWindow: BrowserWindow | null = null;
 let editorWindowManager: EditorWindowManager = new EditorWindowManager();
+const icon = nativeImage.createFromPath(path.join(__dirname, '../../resources/Icon.png'));
 
 function createWindow(): void {
   // Create the browser window.

@@ -1,10 +1,10 @@
-class TrieNode {
+export class TrieNode {
   children: Map<string, TrieNode> = new Map();
   isEndOfWord = false;
   words: string[] = []; // Store full identifiers here
 }
 
-class Trie {
+export default class Trie {
   root = new TrieNode();
 
   insert(fullIdentifier: string) {

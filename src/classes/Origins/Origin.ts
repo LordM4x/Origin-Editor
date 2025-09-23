@@ -29,7 +29,7 @@ export class Origin {
     }
 
     set Order(value: number) {
-        if (value < 1 || value > 3) {
+        if (value < 0 || value > 3) {
             throw new Error("Order must be between 1 and 3.");
         }
         this.order = value;
@@ -42,7 +42,7 @@ export class Upgrade {
     announcement: string; //Announcement message when the upgrade is applied
 
     constructor() {
-        this.advancement = new Advancement();
+        this.advancement = {} as Advancement;
         this.origin = "";
         this.announcement = "";
     }

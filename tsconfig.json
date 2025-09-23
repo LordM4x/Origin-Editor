@@ -1,10 +1,16 @@
 {
+  "declaration": false,
   "files": [],
   "references": [{ "path": "./tsconfig.node.json" }, { "path": "./tsconfig.web.json" }],
-  "include": ["src/types"],
+  "include": ["src/types", "src/classes", "../resources"],
   
   "compilerOptions": {
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@classes/*": ["src/classes/*"],
+      "@components/*": ["src/components/*"]
+    }
   },
   "types": ["vite/client"]
 }

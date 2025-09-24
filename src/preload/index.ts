@@ -1,29 +1,18 @@
-// src/preload/index.ts
-import { contextBridge, ipcRenderer } from 'electron';
-import { electronAPI } from '@electron-toolkit/preload';
+import { contextBridge } from 'electron'
+import { electronAPI } from '@electron-toolkit/preload'
 
-type EditorInit = { name: string; folderPath: string };
+// Custom APIs for renderer
 
-// Alle Funktionen in einem Objekt zusammenfassen
-const customElectronAPI = {
-  ...electronAPI,
-  
-  // Beispiel: Editor öffnen
-  openEditor: () => ipcRenderer.invoke('open-editor'),
-
-  // Init-Event vom Main-Fenster
-  onEditorInit: (callback: (data: EditorInit) => void) => {
-    ipcRenderer.once('editor-init', (_event, data) => callback(data));
-  },
-
-  // Optional: weitere Methoden hier hinzufügen
-  selectFile: () => ipcRenderer.invoke('select-file'),
-};
-
-// Expose in MainWorld
+// Use `contextBridge` APIs to expose Electron APIs to
+// renderer only if context isolation is enabled, otherwise
+// just add to the DOM global.
 if (process.contextIsolated) {
-  contextBridge.exposeInMainWorld('electron', customElectronAPI);
+  try {
+    contextBridge.exposeInMainWorld('electron', electronAPI)
+  } catch (error) {
+    console.error(error)
+  }
 } else {
-  // Fallback für contextIsolation false
-  (window as any).electron = customElectronAPI;
+  // @ts-ignore (define in dts)
+  window.electron = electronAPI
 }

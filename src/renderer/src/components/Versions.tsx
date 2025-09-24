@@ -1,7 +1,11 @@
 import { type Component, createSignal } from 'solid-js'
 
 const Versions: Component = () => {
-  const [versions] = createSignal(window.electron.process.versions)
+  const [versions, setVersions] = createSignal({ electron: 'unknown', chrome: 'unknown', node: 'unknown' });
+  const getVersions = async () => {
+    setVersions(await window.electron.ipcRenderer.invoke('get-versions'));
+  }
+  getVersions();
 
   return (
     <ul class="versions">
@@ -10,6 +14,9 @@ const Versions: Component = () => {
       <li class="node-version">Node v{versions().node}</li>
     </ul>
   )
-}
+
+
+};
+
 
 export default Versions

@@ -1,16 +1,17 @@
 import { app, shell, BrowserWindow, ipcMain, Menu, dialog } from 'electron'
 import path, { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import { nativeImage } from 'electron';
+
 import fs from 'fs';
 import os from 'os';
-import EditorWindowManager from '../classes/EditorWindowManager';
+import EditorWindowManager, { EditorWindow } from '../classes/EditorWindowManager';
 import { randomUUID } from 'crypto';
 import unzipper from 'unzipper';
+import { DatapackManagerFS } from '../classes/Origins/Datapack';
 
 let mainWindow: BrowserWindow | null = null;
 let editorWindowManager: EditorWindowManager = new EditorWindowManager();
-const icon = nativeImage.createFromPath(path.join(__dirname, '../../resources/Icon.png'));
+
 
 function createWindow(): void {
   // Create the browser window.
@@ -18,17 +19,12 @@ function createWindow(): void {
     title: 'Origin Datapack Maker',
     width: 900,
     height: 670,
-    show: false,
-    autoHideMenuBar: false,
-    fullscreenable: true,
-    titleBarStyle: 'customButtonsOnHover',
-    ...(process.platform !== 'darwin' ? { titleBarOverlay: true } : {}),
-    ...(process.platform === 'linux' ? { icon } : {}),
-    webPreferences: {
-      preload: join(__dirname, '../preload/index.js'),
-      sandbox: false
-    },
-  });
+      webPreferences: {
+      preload: path.join(__dirname, '../preload/index.js'),
+      sandbox: false,
+    }
+  }
+  );
   mainWindow.setMenu(getBaseWindowMenuBar());
 
   
@@ -59,17 +55,11 @@ async function newEditorWindow(filePath: string, name: string): Promise<void> {
         return;
       }
   }
-  let tEditorWindow = new BrowserWindow({
-    title: `Editor - ${name}`,
-    show: false,
-    autoHideMenuBar: false,
-    width: 1200,
-    height: 800,
-    webPreferences: {
-      preload: join(__dirname, '../preload/index.js'),
-      sandbox: false
-    }
-  });
+  let tDatapackManager = new DatapackManagerFS();
+  tDatapackManager.loadFromFilesystem(filePath);
+  let tEditorWindow: EditorWindow = new EditorWindow(tDatapackManager);
+
+
   if (process.env.VITE_DEV_SERVER_URL) {
     tEditorWindow.loadURL(`${process.env.VITE_DEV_SERVER_URL}editor.html`);
   } else {
@@ -77,7 +67,6 @@ async function newEditorWindow(filePath: string, name: string): Promise<void> {
   }
 
   tEditorWindow.on('ready-to-show', () => {
-    tEditorWindow.webContents.send('setFilePath', filePath);
     tEditorWindow.show();
     tEditorWindow.focus();
     tEditorWindow.maximize();
@@ -95,7 +84,7 @@ async function openNewWindowOrFocusOld(name: string): Promise<boolean> {
     buttons: ['Yes', 'No'],
   })
 
-  return tResponse.response === 0 ? true : false;
+  return tResponse.response === 0;
 }
 
 // This method will be called when Electron has finished
@@ -133,7 +122,7 @@ function openDirectoryDialog(window: BrowserWindow) {
   dialog.showOpenDialog(window, { properties: ["openDirectory", "createDirectory", "dontAddToRecent"], }).then(result => {
     if (!result.canceled && result.filePaths.length === 1) {
       mainWindow?.minimize();
-      let tName = result.filePaths[0].split(/(\/|\\)/).pop() || `unnamed-${randomUUID().toString()}`;
+      let tName = result.filePaths[0].split(/[/\\]/).pop() || `unnamed-${randomUUID().toString()}`;
       newEditorWindow(result.filePaths[0], tName);
     }
   });
@@ -141,7 +130,7 @@ function openDirectoryDialog(window: BrowserWindow) {
 async function openFileDialog(window: BrowserWindow) {
   let tResult = await dialog.showOpenDialog(window, { properties: ["openFile"], filters: [{name: ".zip", extensions: ["zip"]}] })
     if (!tResult.canceled && tResult.filePaths.length === 1) {
-      let tName = tResult.filePaths[0].split(/(\/|\\)/).pop()?.replace(".zip", "") || `unnamed-${randomUUID().toString()}`;
+      let tName = tResult.filePaths[0].split(/[/\\]/).pop()?.replace(".zip", "") || `unnamed-${randomUUID().toString()}`;
       let tFolder = fs.mkdtempSync(path.join(os.tmpdir(), `origindatapack-${tName}`));
       let tZip = (tResult.filePaths[0]);
       await new Promise<void>((resolve, reject) => {
@@ -154,6 +143,10 @@ async function openFileDialog(window: BrowserWindow) {
       newEditorWindow(tFolder, tName);
     }
 }
+
+ipcMain.handle('get-versions', () => {
+  return process.versions;
+});
 
 
 function getBaseWindowMenuBar(): Menu {

@@ -16,6 +16,9 @@
         "src/renderer/src/*"
       ],
       "@classes/*": ["src/classes/*"]
-    }
+    },
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["vite/client"]
   }
 }

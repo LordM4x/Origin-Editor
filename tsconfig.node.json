@@ -1,8 +1,10 @@
 {
   "compilerOptions": {
-    "moduleResolution": "NodeNext",
-    "module": "NodeNext",
+   "module": "CommonJS",
+    "moduleResolution": "node",
     "composite": true,
+    "types": ["node"],
+    "allowSyntheticDefaultImports": true
   },
   "extends": "@electron-toolkit/tsconfig/tsconfig.node.json",
   "include": ["electron.vite.config.*", "src/main/**/*", "src/preload/**/*", "src/classes/**/*"]

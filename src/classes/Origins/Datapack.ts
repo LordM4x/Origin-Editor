@@ -2,6 +2,9 @@ import { JSONObject, LootTable, MCFunction, PackMcMeta, Predicate, Recipe, Tag }
 import fs from "fs/promises"
 import path from "path"
 import unzipper from "unzipper"
+import { Origin } from "./Origin"
+import { Power } from "./Power"
+import { Advancement } from "./Advancement"
 
 export interface DatapackData {
   'pack.mcmeta': PackMcMeta
@@ -10,9 +13,9 @@ export interface DatapackData {
       origin_layers?: { [path: string]: JSONObject }
     }
     [namespace: string]: {
-      origins?: { [path: string]: JSONObject }
-      powers?: { [path: string]: JSONObject }
-      advancements?: { [path: string]: JSONObject }
+      origins?: { [path: string]: Origin }
+      powers?: { [path: string]: Power }
+      advancements?: { [path: string]: Advancement }
       functions?: { [path: string]: MCFunction }
       loot_tables?: { [path: string]: LootTable }
       predicates?: { [path: string]: Predicate }
@@ -31,7 +34,7 @@ export interface DatapackData {
 }
 
 export default class DatapackManager {
-  private datapack: DatapackData
+  protected datapack: DatapackData
 
   constructor() {
     this.datapack = {
@@ -56,6 +59,9 @@ export default class DatapackManager {
   
   //#region Setters
   // Base setter function - your requested API
+  setData(data: DatapackData): void {
+    this.datapack = data
+  }
   setJSON(data: any, namespace: string, ...pathSegments: string[]): void {
     if (!this.datapack.data[namespace]) {
       this.datapack.data[namespace] = {}
@@ -226,9 +232,16 @@ getAllTags(namespace: string, type?: string): any {
     return false
   }
   //#endregion
+    
+}
 
-  //#region Filesystem
-    private async ensureDirectoryExists(dirPath: string): Promise<void> {
+export class DatapackManagerFS extends DatapackManager {
+
+  constructor() {
+    super()
+  }
+  //#region Export
+  private async ensureDirectoryExists(dirPath: string): Promise<void> {
     await fs.mkdir(dirPath, { recursive: true })
   }
 

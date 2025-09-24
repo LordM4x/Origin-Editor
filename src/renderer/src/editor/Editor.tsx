@@ -1,29 +1,19 @@
 import { Component, createSignal, onMount } from "solid-js";
 import { render } from "solid-js/web";
 import DatapackManager from "@classes/Origins/Datapack";
+import { IpcRendererEvent } from 'electron';
 
 
-const EditorWindow:Component = () => {
-  const [name, setName] = createSignal("");
-  const [folder, setFolder] = createSignal("");
+const EditorWindowComponent:Component = () => {
+  const [name] = createSignal("");
+  const receive = window.electron.ipcRenderer.on
   const dpm = new DatapackManager();
 
   onMount(() => {
-   window.electron.ipcRenderer.on("editor-init", (_event, data: {path: string, name: string}) => {
-    setFolder(data.path);
-    setName(data.name);
-    dpm.loadFromFilesystem(folder());
-    if(dpm.getPackMcMeta() == undefined) {
-      dpm.init({
-        pack: {
-          description: "sigma sigma",
-          pack_format: 15
-        }
-      })
-    }
-    console.log(dpm.getPackMcMeta());
-    console.log(dpm);
-    });
+   receive("load-datapack", (_event:IpcRendererEvent, datapack) => {
+     dpm.setData(datapack);
+     console.log("Datapack loaded in editor:", datapack);
+   });
 
   });
 
@@ -39,6 +29,6 @@ const EditorWindow:Component = () => {
 
 
 
-export default EditorWindow;
+export default EditorWindowComponent;
 
-render(() => <EditorWindow />, document.getElementById('root') as HTMLElement);
+render(() => <EditorWindowComponent />, document.getElementById('root') as HTMLElement);

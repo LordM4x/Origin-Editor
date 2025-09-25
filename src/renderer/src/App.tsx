@@ -13,8 +13,8 @@ const App: Component = () => {
           Electron App built with <span class="solid">Solid</span>
           &nbsp;and <span class="ts">TypeScript</span>
         </div>
-      </div>
       <p class="tip">Built by Maximilian Riegel</p>
+      </div>
       <Versions />
     </>
   )

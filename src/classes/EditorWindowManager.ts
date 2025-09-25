@@ -1,5 +1,5 @@
 import { BrowserWindow, BrowserWindowConstructorOptions } from "electron";
-import DatapackManager, { DatapackData } from "./Origins/Datapack";
+import DatapackManager, { DatapackData } from "./datapack/Datapack";
 import { nativeImage } from 'electron';
 import path, { join } from "path";
 

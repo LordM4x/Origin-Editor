@@ -1,11 +1,13 @@
-import { Component, createSignal, onMount } from "solid-js";
+import { Component, onMount } from "solid-js";
 import { render } from "solid-js/web";
-import DatapackManager from "@classes/Origins/Datapack";
+import DatapackManager from "@classes/datapack/Datapack";
 import { IpcRendererEvent } from 'electron';
+import "../assets/css/editor.css"
+import Docs from "./modules/Docs";
+import Explorer from "./modules/Explorer";
 
 
 const EditorWindowComponent:Component = () => {
-  const [name] = createSignal("");
   const receive = window.electron.ipcRenderer.on
   const dpm = new DatapackManager();
 
@@ -17,12 +19,13 @@ const EditorWindowComponent:Component = () => {
 
   });
 
-
-
   return (
-    <div>
-      <h1>Editor: {name()}</h1>
-      <p>Folder path: {}</p>
+    <div class="editor-super-container">
+      <div class="editor-explorer-container"> <Explorer datapackManager={dpm} /></div>
+      <div class="editor-editor-container"></div>
+      <div class="editor-docs-container">
+        <Docs />
+      </div>
     </div>
   );
 }

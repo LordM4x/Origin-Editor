@@ -7,7 +7,7 @@ import os from 'os';
 import EditorWindowManager, { EditorWindow } from '../classes/EditorWindowManager';
 import { randomUUID } from 'crypto';
 import unzipper from 'unzipper';
-import { DatapackManagerFS } from '../classes/Origins/Datapack';
+import { DatapackManagerFS } from '../classes/datapack/DatapackFS';
 
 let mainWindow: BrowserWindow | null = null;
 let editorWindowManager: EditorWindowManager = new EditorWindowManager();

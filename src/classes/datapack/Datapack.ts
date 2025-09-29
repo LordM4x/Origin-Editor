@@ -2,28 +2,30 @@ import { JSONObject, LootTable, MCFunction, PackMcMeta, Predicate, Recipe, Tag }
 import { Origin } from "../Origins/Origin"
 import { Power } from "../Origins/Power"
 import { Advancement } from "../Origins/Advancement"
+import { Layer } from "../Origins/Layer"
 
 export interface DatapackData {
   'pack.mcmeta': PackMcMeta
   data: {
     "origins": {
-      origin_layers?: { [path: string]: JSONObject }
+      origin_layers?: Layer[]
     }
     [namespace: string]: {
-      origins?: { [path: string]: Origin }
-      powers?: { [path: string]: Power }
-      advancements?: { [path: string]: Advancement }
-      functions?: { [path: string]: MCFunction }
-      loot_tables?: { [path: string]: LootTable }
-      predicates?: { [path: string]: Predicate }
-      recipes?: { [path: string]: Recipe }
-      structures?: { [path: string]: Buffer }
+      origins?: Origin[]
+      powers?: Power[]
+      global_powers?: Power[]
+      advancements?: Advancement[]
+      functions?: MCFunction[]
+      loot_tables?: LootTable[]
+      predicates?: Predicate[]
+      recipes?: Recipe[]
+      structures?: Buffer[]
       tags?: {
-        blocks?: { [path: string]: Tag }
-        entity_types?: { [path: string]: Tag }
-        fluids?: { [path: string]: Tag }
-        functions?: { [path: string]: Tag }
-        items?: { [path: string]: Tag }
+        blocks?: Tag[]
+        entity_types?: Tag[]
+        fluids?: Tag[]
+        functions?: Tag[]
+        items?: Tag[]
       },
       [customPath: string]: any
     }
@@ -43,7 +45,7 @@ export default class DatapackManager {
       },
       data: {
         origins: {
-          origin_layers: {}
+          origin_layers: []
         }
       }
     }
@@ -89,7 +91,7 @@ export default class DatapackManager {
     if (!this.datapack.data[namespace]) {
       this.datapack.data[namespace] = {}
     }
-    this.datapack.data[namespace].functions ??= {}
+    this.datapack.data[namespace].functions ??= []
     this.datapack.data[namespace].functions[path] = commands
   }
   
@@ -161,28 +163,29 @@ export default class DatapackManager {
   }
   
   // Get all nodes of a specific type
-  getAllAdvancements(namespace: string): { [path: string]: JSONObject } | undefined {
+  getAllAdvancements(namespace: string): JSONObject[] | undefined {
     return this.datapack.data[namespace]?.advancements
   }
   
-  getAllFunctions(namespace: string): { [path: string]: MCFunction } | undefined {
+  getAllFunctions(namespace: string): MCFunction[] | undefined {
     return this.datapack.data[namespace]?.functions
   }
   
-  getAllLootTables(namespace: string): { [path: string]: LootTable } | undefined {
+  getAllLootTables(namespace: string): LootTable[] | undefined {
     return this.datapack.data[namespace]?.loot_tables
   }
-  
-getAllTags(namespace: string, type?: string): any {
-    if (!this.datapack.data[namespace]?.tags) return undefined
-    
+
+
+getAllTags(namespace: string): { [type: string]: Tag[] };
+getAllTags(namespace: string, type: 'blocks' | 'entity_types' | 'fluids' | 'functions' | 'items'): Tag[];
+
+getAllTags(namespace: string, type?: 'blocks'|'entity_types'|'fluids'|'functions'|'items'): { [type: string]: Tag[] } | Tag[] {
+    const tTags = this.datapack.data[namespace]?.tags ?? {};
     if (type) {
-        // Safe way to access the tag type without the problematic type assertion
-        const tags = this.datapack.data[namespace].tags
-        return tags[type as keyof typeof tags]
+        return tTags[type] ?? [];
+    } else {
+        return tTags;
     }
-    
-    return this.datapack.data[namespace].tags
 }
   
   // Get all data nodes for a namespace

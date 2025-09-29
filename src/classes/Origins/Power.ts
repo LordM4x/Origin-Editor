@@ -12,6 +12,369 @@ export interface Power<T extends string = string> {
     badges: Array<Badge>;
 }
 
+export function parsePower(jsonObject: any): Power {
+    let tType = jsonObject["type"];
+    let tPower: Power;
+    switch (tType) {
+        case PowerType.ATTRIBUTE_MODIFY_TRANSFER:
+            tPower = jsonObject as AttributeModifyTransferPower;
+            break;
+        case PowerType.ATTRIBUTE:
+            tPower = jsonObject as AttributePower;
+            break;
+        case PowerType.BURN:
+            tPower = jsonObject as BurnPower;
+            break;
+        case PowerType.CLIMBING:
+            tPower = jsonObject as ClimbingPower;
+            break;
+        case PowerType.CONDITIONED_ATTRIBUTE:
+            tPower = jsonObject as ConditionedAttributePower;
+            break;
+        case PowerType.CONDITIONED_RESTRICT_ARMOR:
+            tPower = jsonObject as ConditionedRestrictArmorPower;
+            break;
+        case PowerType.COOLDOWN:
+            tPower = jsonObject as CooldownPower;
+            break;
+        case PowerType.CREATIVE_FLIGHT:
+            tPower = jsonObject as CreativeFlightPower;
+            break;
+        case PowerType.DAMAGE_OVER_TIME:
+            tPower = jsonObject as DamageOverTimePower;
+            break;
+        case PowerType.DISABLE_REGEN:
+            tPower = jsonObject as DisableRegenPower;
+            break;
+        case PowerType.EDIBLE_ITEM:
+            tPower = jsonObject as EdibleItemPower;
+            break;
+        case PowerType.EFFECT_IMMUNITY:
+            tPower = jsonObject as EffectImmunityPower;
+            break;
+        case PowerType.ELYTRA_FLIGHT:
+            tPower = jsonObject as ElytraFlightPower;
+            break;
+        case PowerType.ENTITY_GLOW:
+            tPower = jsonObject as EntityGlowPower;
+            break;
+        case PowerType.ENTITY_GROUP:
+            tPower = jsonObject as EntityGroupPower;
+            break;
+        case PowerType.ENTITY_SET:
+            tPower = jsonObject as EntitySetPower;
+            break;
+        case PowerType.EXHAUST:
+            tPower = jsonObject as ExhaustPower;
+            break;
+        case PowerType.FIRE_IMMUNITY:
+            tPower = jsonObject as FireImmunityPower;
+            break;
+        case PowerType.FIRE_PROJECTILE:
+            tPower = jsonObject as FireProjectilePower;
+            break;
+        case PowerType.FREEZE:
+            tPower = jsonObject as FreezePower;
+            break;
+        case PowerType.GAME_EVENT_LISTENER:
+            tPower = jsonObject as GameEventListenerPower;
+            break;
+        case PowerType.GROUNDED:
+            tPower = jsonObject as GroundedPower;
+            break;
+        case PowerType.IGNORE_WATER:
+            tPower = jsonObject as IgnoreWaterPower;
+            break;
+        case PowerType.INVENTORY:
+            tPower = jsonObject as InventoryPower;
+            break;
+        case PowerType.INVISIBILITY:
+            tPower = jsonObject as InvisibilityPower;
+            break;
+        case PowerType.INVULNERABILITY:
+            tPower = jsonObject as InvulnerabilityPower;
+            break;
+        case PowerType.ITEM_ON_ITEM:
+            tPower = jsonObject as ItemOnItemPower;
+            break;
+        case PowerType.KEEP_INVENTORY:
+            tPower = jsonObject as KeepInventoryPower;
+            break;
+        case PowerType.LAUNCH:
+            tPower = jsonObject as LaunchPower;
+            break;
+        case PowerType.LAVA_VISION:
+            tPower = jsonObject as LavaVisionPower;
+            break;
+        case PowerType.MODEL_COLOR:
+            tPower = jsonObject as ModelColorPower;
+            break;
+        case PowerType.MULTIPLE:
+            tPower = jsonObject as MultiplePower;
+            break;
+        case PowerType.NIGHT_VISION:
+            tPower = jsonObject as NightVisionPower;
+            break;
+        case PowerType.OVERLAY:
+            tPower = jsonObject as OverlayPower;
+            break;
+        case PowerType.PARTICLE:
+            tPower = jsonObject as ParticlePower;
+            break;
+        case PowerType.PHASING:
+            tPower = jsonObject as PhasingPower;
+            break;
+        case PowerType.RECIPE:
+            tPower = jsonObject as RecipePower;
+            break;
+        case PowerType.REPLACE_LOOT_TABLE:
+            tPower = jsonObject as ReplaceLootTablePower;
+            break;
+        case PowerType.RESOURCE:
+            tPower = jsonObject as ResourcePower;
+            break;
+        case PowerType.RESTRICT_ARMOR:
+            tPower = jsonObject as RestrictArmorPower;
+            break;
+        case PowerType.SELF_GLOW:
+            tPower = jsonObject as SelfGlowPower;
+            break;
+        case PowerType.SHADER:
+            tPower = jsonObject as ShaderPower;
+            break;
+        case PowerType.SHAKING:
+            tPower = jsonObject as ShakingPower;
+            break;
+        case PowerType.SIMPLE:
+            tPower = jsonObject as SimplePower;
+            break;
+        case PowerType.STACKING_STATUS_EFFECT:
+            tPower = jsonObject as StackingStatusEffectPower;
+            break;
+        case PowerType.STARTING_EQUIPMENT:
+            tPower = jsonObject as StartingEquipmentPower;
+            break;
+        case PowerType.STATUS_BAR_TEXTURE:
+            tPower = jsonObject as StatusBarTexturePower;
+            break;
+        case PowerType.SWIMMING:
+            tPower = jsonObject as SwimmingPower;
+            break;
+        case PowerType.TOGGLE_NIGHT_VISION:
+            tPower = jsonObject as ToggleNightVisionPower;
+            break;
+        case PowerType.TOGGLE:
+            tPower = jsonObject as TogglePower;
+            break;
+        case PowerType.TOOLTIP:
+            tPower = jsonObject as TooltipPower;
+            break;
+        case PowerType.WALK_ON_FLUID:
+            tPower = jsonObject as WalkOnFluidPower;
+            break;
+
+        // Action Powers
+        case PowerType.ACTION_ON_BEING_USED:
+            tPower = jsonObject as ActionOnBeingUsedPower;
+            break;
+        case PowerType.ACTION_ON_BLOCK_BREAK:
+            tPower = jsonObject as ActionOnBlockBreakPower;
+            break;
+        case PowerType.ACTION_ON_BLOCK_PLACE:
+            tPower = jsonObject as ActionOnBlockPlacePower;
+            break;
+        case PowerType.ACTION_ON_BLOCK_USE:
+            tPower = jsonObject as ActionOnBlockUsePower;
+            break;
+        case PowerType.ACTION_ON_CALLBACK:
+            tPower = jsonObject as ActionOnCallbackPower;
+            break;
+        case PowerType.ACTION_ON_DEATH:
+            tPower = jsonObject as ActionOnDeathPower;
+            break;
+        case PowerType.ACTION_ON_ENTITY_USE:
+            tPower = jsonObject as ActionOnEntityUsePower;
+            break;
+        case PowerType.ACTION_ON_HIT:
+            tPower = jsonObject as ActionOnHitPower;
+            break;
+        case PowerType.ACTION_ON_ITEM_PICKUP:
+            tPower = jsonObject as ActionOnItemPickupPower;
+            break;
+        case PowerType.ACTION_ON_ITEM_USE:
+            tPower = jsonObject as ActionOnItemUsePower;
+            break;
+        case PowerType.ACTION_ON_LAND:
+            tPower = jsonObject as ActionOnLandPower;
+            break;
+        case PowerType.ACTION_ON_WAKE_UP:
+            tPower = jsonObject as ActionOnWakeUpPower;
+            break;
+        case PowerType.ACTION_OVER_TIME:
+            tPower = jsonObject as ActionOverTimePower;
+            break;
+        case PowerType.ACTION_WHEN_DAMAGE_TAKEN:
+            tPower = jsonObject as ActionWhenDamageTakenPower;
+            break;
+        case PowerType.ACTION_WHEN_HIT:
+            tPower = jsonObject as ActionWhenHitPower;
+            break;
+        case PowerType.ACTIVE_SELF:
+            tPower = jsonObject as ActiveSelfPower;
+            break;
+        case PowerType.ATTACKER_ACTION_WHEN_HIT:
+            tPower = jsonObject as AttackerActionWhenHitPower;
+            break;
+        case PowerType.SELF_ACTION_ON_HIT:
+            tPower = jsonObject as SelfActionOnHitPower;
+            break;
+        case PowerType.SELF_ACTION_ON_KILL:
+            tPower = jsonObject as SelfActionOnKillPower;
+            break;
+        case PowerType.SELF_ACTION_WHEN_HIT:
+            tPower = jsonObject as SelfActionWhenHitPower;
+            break;
+        case PowerType.TARGET_ACTION_ON_HIT:
+            tPower = jsonObject as TargetActionOnHitPower;
+            break;
+
+        // Modify Powers
+        case PowerType.MODIFY_AIR_SPEED:
+            tPower = jsonObject as ModifyAirSpeedPower;
+            break;
+        case PowerType.MODIFY_ATTRIBUTE:
+            tPower = jsonObject as ModifyAttributePower;
+            break;
+        case PowerType.MODIFY_BLOCK_RENDER:
+            tPower = jsonObject as ModifyBlockRenderPower;
+            break;
+        case PowerType.MODIFY_BREAK_SPEED:
+            tPower = jsonObject as ModifyBreakSpeedPower;
+            break;
+        case PowerType.MODIFY_CAMERA_SUBMERSION:
+            tPower = jsonObject as ModifyCameraSubmersionPower;
+            break;
+        case PowerType.MODIFY_CRAFTING:
+            tPower = jsonObject as ModifyCraftingPower;
+            break;
+        case PowerType.MODIFY_DAMAGE_DEALT:
+            tPower = jsonObject as ModifyDamageDealtPower;
+            break;
+        case PowerType.MODIFY_DAMAGE_TAKEN:
+            tPower = jsonObject as ModifyDamageTakenPower;
+            break;
+        case PowerType.MODIFY_ENCHANTMENT_LEVEL:
+            tPower = jsonObject as ModifyEnchantmentLevelPower;
+            break;
+        case PowerType.MODIFY_EXHAUSTION:
+            tPower = jsonObject as ModifyExhaustionPower;
+            break;
+        case PowerType.MODIFY_FALLING:
+            tPower = jsonObject as ModifyFallingPower;
+            break;
+        case PowerType.MODIFY_FLUID_RENDER:
+            tPower = jsonObject as ModifyFluidRenderPower;
+            break;
+        case PowerType.MODIFY_FOOD:
+            tPower = jsonObject as ModifyFoodPower;
+            break;
+        case PowerType.MODIFY_GRINDSTONE:
+            tPower = jsonObject as ModifyGrindstonePower;
+            break;
+        case PowerType.MODIFY_HARVEST:
+            tPower = jsonObject as ModifyHarvestPower;
+            break;
+        case PowerType.MODIFY_HEALING:
+            tPower = jsonObject as ModifyHealingPower;
+            break;
+        case PowerType.MODIFY_INSOMNIA_TICKS:
+            tPower = jsonObject as ModifyInsomniaTicksPower;
+            break;
+        case PowerType.MODIFY_JUMP:
+            tPower = jsonObject as ModifyJumpPower;
+            break;
+        case PowerType.MODIFY_LAVA_SPEED:
+            tPower = jsonObject as ModifyLavaSpeedPower;
+            break;
+        case PowerType.MODIFY_PLAYER_SPAWN:
+            tPower = jsonObject as ModifyPlayerSpawnPower;
+            break;
+        case PowerType.MODIFY_PROJECTILE_DAMAGE:
+            tPower = jsonObject as ModifyProjectileDamagePower;
+            break;
+        case PowerType.MODIFY_SLIPPERINESS:
+            tPower = jsonObject as ModifySlipperinessPower;
+            break;
+        case PowerType.MODIFY_STATUS_EFFECT_AMPLIFIER:
+            tPower = jsonObject as ModifyStatusEffectAmplifierPower;
+            break;
+        case PowerType.MODIFY_STATUS_EFFECT_DURATION:
+            tPower = jsonObject as ModifyStatusEffectDurationPower;
+            break;
+        case PowerType.MODIFY_SWIM_SPEED:
+            tPower = jsonObject as ModifySwimSpeedPower;
+            break;
+        case PowerType.MODIFY_VELOCITY:
+            tPower = jsonObject as ModifyVelocityPower;
+            break;
+        case PowerType.MODIFY_XP_GAIN:
+            tPower = jsonObject as ModifyXpGainPower;
+            break;
+
+        // Prevent Powers
+        case PowerType.PREVENT_BEING_USED:
+            tPower = jsonObject as PreventBeingUsedPower;
+            break;
+        case PowerType.PREVENT_BLOCK_PLACE:
+            tPower = jsonObject as PreventBlockPlacePower;
+            break;
+        case PowerType.PREVENT_BLOCK_SELECTION:
+            tPower = jsonObject as PreventBlockSelectionPower;
+            break;
+        case PowerType.PREVENT_BLOCK_USE:
+            tPower = jsonObject as PreventBlockUsePower;
+            break;
+        case PowerType.PREVENT_DEATH:
+            tPower = jsonObject as PreventDeathPower;
+            break;
+        case PowerType.PREVENT_ELYTRA_FLIGHT:
+            tPower = jsonObject as PreventElytraFlightPower;
+            break;
+        case PowerType.PREVENT_ENTITY_COLLISION:
+            tPower = jsonObject as PreventEntityCollisionPower;
+            break;
+        case PowerType.PREVENT_ENTITY_RENDER:
+            tPower = jsonObject as PreventEntityRenderPower;
+            break;
+        case PowerType.PREVENT_ENTITY_USE:
+            tPower = jsonObject as PreventEntityUsePower;
+            break;
+        case PowerType.PREVENT_FEATURE_RENDER:
+            tPower = jsonObject as PreventFeatureRenderPower;
+            break;
+        case PowerType.PREVENT_GAME_EVENT:
+            tPower = jsonObject as PreventGameEventPower;
+            break;
+        case PowerType.PREVENT_ITEM_PICKUP:
+            tPower = jsonObject as PreventItemPickupPower;
+            break;
+        case PowerType.PREVENT_ITEM_USE:
+            tPower = jsonObject as PreventItemUsePower;
+            break;
+        case PowerType.PREVENT_SLEEP:
+            tPower = jsonObject as PreventSleepPower;
+            break;
+        case PowerType.PREVENT_SPRINTING:
+            tPower = jsonObject as PreventSprintingPower;
+            break;
+
+        default:
+            tPower = jsonObject as Power;
+            break;
+        }
+        return tPower;
+}
+
 //#region Regular Powers
 export enum PowerType {
     ATTRIBUTE_MODIFY_TRANSFER = "attribute_modify_transfer",

@@ -1,370 +1,210 @@
 import DatapackManager from "./Datapack"
-import { MCFunction } from "../Origins/Common"
-import fs from "fs/promises"
+import { LootTable, MCFunction, PackMcMeta, Tag } from "../Origins/Common"
+import fs, { mkdtemp, } from "fs/promises"
 import path from "path"
 import unzipper from "unzipper"
+import { createReadStream, Dirent } from "fs"
+import { Layer } from "../Origins/Layer"
+import { Origin } from "../Origins/Origin"
+import { parsePower, Power } from "../Origins/Power"
+import { Advancement } from "../Origins/Advancement"
 
 export class DatapackManagerFS extends DatapackManager {
+  private datapackFolder: Array<Dirent>;
+  private workingDirectoryPath: string;
 
   constructor() {
     super()
-  }
-  //#region Export
-  private async ensureDirectoryExists(dirPath: string): Promise<void> {
-    await fs.mkdir(dirPath, { recursive: true })
+    this.datapackFolder = [];
+    this.workingDirectoryPath = "";
   }
 
-  private async writeJSONToFile(filePath: string, data: any): Promise<void> {
-    await this.ensureDirectoryExists(path.dirname(filePath))
-    await fs.writeFile(filePath, JSON.stringify(data, null, 2))
-  }
-
-  private async writeFunctionToFile(filePath: string, commands: string[]): Promise<void> {
-    await this.ensureDirectoryExists(path.dirname(filePath))
-    await fs.writeFile(filePath, commands.join('\n'))
-  }
-
-  private async writeBinaryToFile(filePath: string, data: Buffer): Promise<void> {
-    await this.ensureDirectoryExists(path.dirname(filePath))
-    await fs.writeFile(filePath, data)
-  }
-
-  // Save the entire datapack to filesystem
-  async saveToFilesystem(outputPath: string): Promise<void> {
-    // Write pack.mcmeta
-    await this.writeJSONToFile(
-      path.join(outputPath, 'pack.mcmeta'),
-      this.datapack['pack.mcmeta']
-    )
-
-    // Write all namespaced data
-    for (const [namespace, data] of Object.entries(this.datapack.data)) {
-      await this.writeNamespaceData(outputPath, namespace, data)
-    }
-  }
-
-  private async writeNamespaceData(outputPath: string, namespace: string, data: any, currentPath: string[] = []): Promise<void> {
-    for (const [key, value] of Object.entries(data)) {
-      const newPath = [...currentPath, key]
-      
-      if (key === 'functions' && typeof value === 'object') {
-        // Handle functions
-        const functionsPath = path.join(outputPath, 'data', namespace, 'functions')
-        for (const [funcName, commands] of Object.entries(value as { [key: string]: MCFunction })) {
-          await this.writeFunctionToFile(
-            path.join(functionsPath, `${funcName}.mcfunction`),
-            commands as string[]
-          )
-        }
-      } else if (typeof value === 'object' && value !== null && !Buffer.isBuffer(value)) {
-        // Handle JSON files
-        if (key.endsWith('.json')) {
-          // Direct JSON file
-          const fullPath = path.join(outputPath, 'data', namespace, ...currentPath, key)
-          await this.writeJSONToFile(fullPath, value)
-        } else {
-          // Recursively handle nested objects
-          await this.writeNamespaceData(outputPath, namespace, value, newPath)
-        }
-      } else if (Buffer.isBuffer(value)) {
-        // Handle binary files (structures)
-        const fullPath = path.join(outputPath, 'data', namespace, ...currentPath, `${key}.nbt`)
-        await this.writeBinaryToFile(fullPath, value)
-      }
-    }
-  }
-
-  // Helper method to write individual files (like your putJSON concept)
-  async writeFile(data: any, outputPath: string, ...pathSegments: string[]): Promise<void> {
-    const filePath = path.join(outputPath, ...pathSegments)
-    
-    if (Array.isArray(data)) {
-      // Treat as function commands
-      await this.writeFunctionToFile(filePath, data)
-    } else if (Buffer.isBuffer(data)) {
-      // Treat as binary data
-      await this.writeBinaryToFile(filePath, data)
-    } else {
-      // Treat as JSON
-      await this.writeJSONToFile(filePath, data)
-    }
-  }
-  //#endregion
-
-  //#region Import
-   async loadFromFilesystem(inputPath: string): Promise<void> {
-    try {
-      const stats = await fs.stat(inputPath)
-      
-      if (stats.isDirectory()) {
-        await this.loadFromFolder(inputPath)
-      } else if (stats.isFile() && inputPath.endsWith('.zip')) {
-        await this.loadFromZip(inputPath)
-      } else {
-        throw new Error('Input path must be a folder or .zip file')
-      }
-    } catch (error) {
-      throw new Error(`Failed to load datapack: ${error}`)
-    }
-  }
-
-  private async loadFromFolder(folderPath: string): Promise<void> {
-    // Load pack.mcmeta
-    const packMetaPath = path.join(folderPath, 'pack.mcmeta')
-    try {
-      const packMetaContent = await fs.readFile(packMetaPath, 'utf-8')
-      this.datapack['pack.mcmeta'] = JSON.parse(packMetaContent)
-    } catch (error) {
-      console.warn(`Failed to load pack.mcmeta from ${packMetaPath}:`, error)
-      this.datapack['pack.mcmeta'] = {
-        pack: {
-          description: '',
-          pack_format: 15
-        }
-      }
+  //#region Loading from FS
+  async loadDatapackFromPath(fsPath: string): Promise<void> {
+    let tStats = await fs.stat(fsPath);
+    this.workingDirectoryPath = fsPath;
+    if (tStats.isFile() && path.extname(fsPath) === ".zip") {
+      this.workingDirectoryPath = await mkdtemp(path.join(process.cwd(), 'datapack_unzip-'));
+      await createReadStream(fsPath).pipe(unzipper.Extract({ path: this.workingDirectoryPath })).promise();
     }
 
-    // Load data folder
-    const dataPath = path.join(folderPath, 'data')
-    try {
-      await fs.access(dataPath)
-      await this.loadDataFolder(dataPath)
-    } catch (error) {
-      console.log(`Data folder not found at ${dataPath}, initializing empty datapack.`)
-      throw error
-    }
-  }
-    private async loadFromZip(zipPath: string): Promise<void> {
-    // Read the entire zip file as buffer
-    const zipBuffer = await fs.readFile(zipPath)
-    
-    // Open the zip directory
-    const directory = await unzipper.Open.buffer(zipBuffer)
-    
-    // Process each file in the zip
-    for (const entry of directory.files) {
-      await this.processZipEntry(entry)
-    }
-  }
+    this.datapackFolder = await fs.readdir(this.workingDirectoryPath, { withFileTypes: true })
+    let tDataFolder = this.datapackFolder.find(e => e.name === "data" && e.isDirectory());
 
-  private async processZipEntry(entry: unzipper.Entry): Promise<void> {
-    if (entry.type === 'Directory') return
+    let tPackMCMeta = await this.readPackMcMeta();
+    this.datapack["pack.mcmeta"] = tPackMCMeta;
 
-    const entryName = entry.path.replace(/\\/g, '/')
-    
-    // Handle pack.mcmeta
-    if (entryName === 'pack.mcmeta') {
-      const buffer = await entry.buffer()
-      const content = buffer.toString('utf-8')
-      this.datapack['pack.mcmeta'] = JSON.parse(content)
-      return
-    }
 
-    // Process data files (same logic as before)
-    if (entryName.startsWith('data/')) {
-      const parts = entryName.split('/')
-      if (parts.length < 3) return
+    if (tDataFolder) {
+      let tLayers = await this.readLayersFolder();
+      this.datapack.data["origins"].origin_layers = tLayers;
 
-      const namespace = parts[1]
-      const resourceType = parts[2]
-      const filePath = parts.slice(3).join('/')
-      const cleanPath = filePath.replace(/\.(json|mcfunction|nbt)$/, '')
-      
-      if (!this.datapack.data[namespace]) {
-        this.datapack.data[namespace] = {}
-      }
 
-      const buffer = await entry.buffer()
-      const content = buffer.toString('utf-8')
-      const namespaceData = this.datapack.data[namespace]
+      let tNamespaceFolders: Array<Dirent> = await fs.readdir(path.join(this.workingDirectoryPath, "data"), { withFileTypes: true });
+      tNamespaceFolders = tNamespaceFolders.filter(e => e.isDirectory() && e.name !== "origins");
 
-      // ... rest of the processing logic remains the same
-      if (resourceType === 'functions' && entryName.endsWith('.mcfunction')) {
-        namespaceData.functions ??= {}
-        namespaceData.functions[cleanPath] = content.split('\n').filter(line => line.trim())
-      }
-      else if (entryName.endsWith('.json')) {
-        try {
-          const jsonData = JSON.parse(content)
-          await this.processJsonEntry(jsonData, namespace, resourceType, cleanPath)
-        } catch (error) {
-          console.warn(`Failed to parse JSON file ${entryName}:`, error)
-        }
-      }
-      else if (entryName.endsWith('.nbt')) {
-        namespaceData.structures ??= {}
-        namespaceData.structures[cleanPath] = buffer
-      }
-    }
-  }
-
-  private async processJsonEntry(jsonData: any, namespace: string, resourceType: string, cleanPath: string): Promise<void> {
-    const namespaceData = this.datapack.data[namespace]
-    
-    switch (resourceType) {
-      case 'advancements':
-        namespaceData.advancements ??= {}
-        namespaceData.advancements[cleanPath] = jsonData
-        break
-      case 'loot_tables':
-        namespaceData.loot_tables ??= {}
-        namespaceData.loot_tables[cleanPath] = jsonData
-        break
-      case 'predicates':
-        namespaceData.predicates ??= {}
-        namespaceData.predicates[cleanPath] = jsonData
-        break
-      case 'recipes':
-        namespaceData.recipes ??= {}
-        namespaceData.recipes[cleanPath] = jsonData
-        break
-      case 'tags':
-        await this.loadTagFile(jsonData, namespace, cleanPath)
-        break
-      default:
-        // Handle custom paths (like origins/origins, origins/powers, etc.)
-        this.loadCustomResource(jsonData, namespace, resourceType, cleanPath)
-    }
-  }
-
-  // The rest of the methods remain the same as previous version...
-  private async loadDataFolder(dataPath: string): Promise<void> {
-    const namespaces = await fs.readdir(dataPath)
-    
-    for (const namespace of namespaces) {
-      const namespacePath = path.join(dataPath, namespace)
-      const stats = await fs.stat(namespacePath)
-      
-      if (stats.isDirectory()) {
-        this.datapack.data[namespace] = {}
-        await this.loadNamespaceFolder(namespacePath, namespace)
-      }
-    }
-  }
-
-  private async loadNamespaceFolder(namespacePath: string, namespace: string): Promise<void> {
-    const items = await fs.readdir(namespacePath)
-    
-    for (const item of items) {
-      const itemPath = path.join(namespacePath, item)
-      const stats = await fs.stat(itemPath)
-      
-      if (stats.isDirectory()) {
-        await this.loadResourceTypeFolder(itemPath, namespace, item)
-      }
-    }
-  }
-
-  private async loadResourceTypeFolder(folderPath: string, namespace: string, resourceType: string): Promise<void> {
-    const files = await this.readdirRecursive(folderPath)
-    
-    for (const file of files) {
-      const relativePath = path.relative(folderPath, file.path)
-      const cleanPath = relativePath.replace(/\\/g, '/').replace(/\.(json|mcfunction|nbt)$/, '')
-      
-      if (file.stats.isFile()) {
-        await this.loadResourceFile(file.path, namespace, resourceType, cleanPath)
-      }
-    }
-  }
-
-  private async loadResourceFile(filePath: string, namespace: string, resourceType: string, cleanPath: string): Promise<void> {
-    const content = await fs.readFile(filePath, 'utf-8')
-    
-    if (!this.datapack.data[namespace]) {
-      this.datapack.data[namespace] = {}
-    }
-    
-    const namespaceData = this.datapack.data[namespace]
-
-    if (resourceType === 'functions' && filePath.endsWith('.mcfunction')) {
-      namespaceData.functions ??= {}
-      namespaceData.functions[cleanPath] = content.split('\n').filter(line => line.trim())
-    } 
-    else if (filePath.endsWith('.json')) {
-      const jsonData = JSON.parse(content)
-      
-      switch (resourceType) {
-        case 'advancements':
-          namespaceData.advancements ??= {}
-          namespaceData.advancements[cleanPath] = jsonData
-          break
-        case 'loot_tables':
-          namespaceData.loot_tables ??= {}
-          namespaceData.loot_tables[cleanPath] = jsonData
-          break
-        case 'predicates':
-          namespaceData.predicates ??= {}
-          namespaceData.predicates[cleanPath] = jsonData
-          break
-        case 'recipes':
-          namespaceData.recipes ??= {}
-          namespaceData.recipes[cleanPath] = jsonData
-          break
-        case 'tags':
-          await this.loadTagFile(jsonData, namespace, cleanPath)
-          break
-        default:
-          this.loadCustomResource(jsonData, namespace, resourceType, cleanPath)
-      }
-    }
-    else if (filePath.endsWith('.nbt')) {
-      namespaceData.structures ??= {}
-      const buffer = await fs.readFile(filePath)
-      namespaceData.structures[cleanPath] = buffer
-    }
-  }
-
-private async loadTagFile(jsonData: any, namespace: string, cleanPath: string): Promise<void> {
-    // Ensure tags object exists
-    this.datapack.data[namespace].tags ??= {}
-    
-    const tags = this.datapack.data[namespace].tags
-    const tagType = path.dirname(cleanPath)
-    const tagName = path.basename(cleanPath)
-    
-    // Ensure the tag type category exists
-    tags[tagType] ??= {}
-    
-    // Set the tag data
-    tags[tagType]![tagName] = jsonData
-}
-
-  private loadCustomResource(jsonData: any, namespace: string, resourceType: string, cleanPath: string): void {
-    const pathSegments = resourceType.split('/')
-    
-    let currentLevel: any = this.datapack.data[namespace]
-    
-    for (const segment of pathSegments) {
-      if (!currentLevel[segment]) {
-        currentLevel[segment] = {}
-      }
-      currentLevel = currentLevel[segment]
-    }
-    
-    const fileName = path.basename(cleanPath)
-    currentLevel[fileName] = jsonData
-  }
-
-  private async readdirRecursive(dir: string) {
-    const results: Array<{ path: string; stats: Awaited<ReturnType<typeof fs.stat>> }> = []
-    
-    async function read(currentDir: string): Promise<void> {
-      const items = await fs.readdir(currentDir)
-      
-      for (const item of items) {
-        const fullPath = path.join(currentDir, item)
-        const stats = await fs.stat(fullPath)
+      for (let namespaceFolder of tNamespaceFolders) {
+        let tNamespace = namespaceFolder.name;
+        let tNamespacePath = path.join(this.workingDirectoryPath, "data", namespaceFolder.name);
         
-        if (stats.isDirectory()) {
-          await read(fullPath)
-        } else {
-          results.push({ path: fullPath, stats })
+        let tOrigins: Array<Origin> = await this.readOrigins(path.join(tNamespacePath, "origins"), tNamespace);
+        let tPowers: Array<Power> = await this.readPowers(path.join(tNamespacePath, "powers"));
+        let tGlobalPowers: Array<Power> = await this.readPowers(path.join(tNamespacePath, "global_powers"));
+        let tFunctions: Array<MCFunction> = await this.readMCFunctions(path.join(tNamespacePath, "functions"));
+        let tAdvancements: Array<Advancement> = await this.readAdvancements(path.join(tNamespacePath, "advancements"));
+        let tLootTables: Array<LootTable> = await this.readLootTables(path.join(tNamespacePath, "loot_tables"));
+        let tTags: {[tagNamespace: string]: Tag[]} = await this.readTags(path.join(tNamespacePath, "tags"), );
+
+        this.datapack.data[tNamespace].powers = tPowers;
+        this.datapack.data[tNamespace].global_powers = tGlobalPowers;
+        this.datapack.data[tNamespace].tags = tTags;
+        this.datapack.data[tNamespace].advancements = tAdvancements;
+        this.datapack.data[tNamespace].loot_tables = tLootTables;
+        this.datapack.data[tNamespace].functions = tFunctions;
+        this.datapack.data[tNamespace].origins = tOrigins;
+      }
+
+    } else {
+      fs.mkdir(path.join(this.workingDirectoryPath, "data"));
+    }
+
+
+  }
+
+  async readJSONFile(filePath: string){
+    let tRaw = await fs.readFile(filePath, { encoding: "utf-8" });
+    let tJSON = JSON.parse(tRaw);
+
+    return tJSON;
+  }
+
+  async readPackMcMeta(): Promise<PackMcMeta> {
+    let tContainsMcMeta = this.datapackFolder.find(e => e.name === "pack.mcmeta" && e.isFile());
+    if ( !tContainsMcMeta) {
+      this.datapack["pack.mcmeta"] = { pack: { description: "", pack_format: 88 } }
+    } else {
+      let tMcMetaRaw = await fs.readFile(path.join(this.workingDirectoryPath, "pack.mcmeta"), { encoding: "utf-8" });
+      let tMcMetaJSON = JSON.parse(tMcMetaRaw);
+      return tMcMetaJSON as PackMcMeta;
+    }
+    return {pack: {pack_format: 88, description: ""}} as PackMcMeta;
+  }
+
+  async readLayersFolder(): Promise<Array<Layer>> {
+    let tLayersFolder: Array<Dirent>;
+
+    // Check if origins and origin_layers folder exists
+    let tOriginsWithLayersFolder: Array<Dirent> = await fs.readdir(path.join(this.workingDirectoryPath, "data", "origins"), { withFileTypes: true });
+    if (tOriginsWithLayersFolder && tOriginsWithLayersFolder.find(e => e.name === "origin_layers")) {
+      tLayersFolder = await fs.readdir(path.join(this.workingDirectoryPath, "data", "origins", "origin_layers"), { withFileTypes: true });
+    } else { tLayersFolder = [] }
+
+    let tLayers: Array<Layer> = [];
+    if (tLayersFolder) {
+      for (let layerFile of tLayersFolder) {
+        let tLayerFile = await this.readJSONFile(path.join(this.workingDirectoryPath, "data", "origins", "origin_layers", layerFile.name));
+        tLayers.push({
+          name: tLayerFile["name"] ?? "",
+          order: tLayerFile["order"] ?? 0,
+          origins: tLayerFile["origins"] ?? [],
+          enabled: tLayerFile["enabled"] ?? true,
+          replace: tLayerFile["replace"] ?? false,
+          guiTitle: tLayerFile["guiTitle"] ?? "",
+          missingName: tLayerFile["missingName"] ?? "",
+          missingDescription: tLayerFile["missingDescription"] ?? "",
+          allowRandom: tLayerFile["allowRandom"] ?? true,
+          allowRandomUnchoosable: tLayerFile["allowRandomUnchoosable"] ?? false,
+          excludeRandom: tLayerFile["excludeRandom"] ?? [],
+          defaultOrigin: tLayerFile["defaultOrigin"] ?? "",
+          autoChoose: tLayerFile["autoChoose"] ?? false,
+          hidden: tLayerFile["hidden"] ?? false,
+          loadingPriority: tLayerFile["loadingPriority"] ?? 0
+        });
+
+      }
+    }
+    return tLayers;
+  }
+
+  async readOrigins(filePath: string, namespace: string): Promise<Array<Origin>> {
+    let tOriginFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
+
+    if (tOriginFiles) {
+      let tOrigins: Array<Origin> = [];
+      for (let originFile of tOriginFiles) {
+        let tOriginFile = await this.readJSONFile(path.join(filePath, originFile.name));
+        tOrigins.push(new Origin(tOriginFile));
+      }
+      this.datapack.data[namespace].origins = tOrigins;
+      return tOrigins;
+    }
+
+    return [];
+  }
+  async readPowers(filePath: string): Promise<Array<Power>> {
+    let tPowerFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
+    if (tPowerFiles) {
+      let tPowers: Array<Power> = [];
+      for (let powerFile of tPowerFiles) {
+        let tPowerFile = await this.readJSONFile(path.join(filePath, powerFile.name));
+        tPowers.push(parsePower(tPowerFile));
+      }
+      return tPowers;
+    }
+    return [];
+  }
+
+  async readMCFunctions(filePath: string): Promise<Array<MCFunction>> {
+    let tFunctionFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
+    if (tFunctionFiles) {
+      let tFunctions: Array<MCFunction> = [];
+      for (let functionFile of tFunctionFiles) {
+        let MCFunctionJson = await this.readJSONFile(path.join(filePath, functionFile.name));
+        tFunctions.push(MCFunctionJson as MCFunction);
+      }
+      return tFunctions;
+    }
+    return [];
+  }
+
+  async readAdvancements(filePath: string): Promise<any> {
+    let tAdvancementFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
+    if (tAdvancementFiles) {
+      let tAdvancements: Array<Advancement> = [];
+      for (let advancementFile of tAdvancementFiles) {
+        let AdvancementJson = await this.readJSONFile(path.join(filePath, advancementFile.name));
+        tAdvancements.push(AdvancementJson as Advancement);
+      }
+      return tAdvancements;
+    }
+  }
+  async readLootTables(filePath: string): Promise<Array<LootTable>> {
+    let tLootTableFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
+    if (tLootTableFiles) {
+      let tLootTables: Array<LootTable> = [];
+      for (let lootTableFile of tLootTableFiles) {
+        let LootTableJson = await this.readJSONFile(path.join(filePath, lootTableFile.name));
+        tLootTables.push(LootTableJson as LootTable);
+      }
+      return tLootTables;
+    }
+    return [];
+  }
+  async readTags(filePath: string): Promise<{[tagNamespace: string]: Tag[]}> {
+    let tTagTypeFolders: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true }).catch(() => []);
+    let tTags: {[tagNamespace: string]: Tag[]} = {};
+    if (tTagTypeFolders) {
+      for (let tagTypeFolder of tTagTypeFolders) {
+        let tTagFiles: Array<Dirent> = await fs.readdir(path.join(filePath, tagTypeFolder.name), { withFileTypes: true }).catch(() => []);
+        if (tTagFiles) {
+          tTags[tagTypeFolder.name] = [];
+          for (let tagFile of tTagFiles) {
+            let TagJson = await this.readJSONFile(path.join(filePath, tagTypeFolder.name, tagFile.name));
+            tTags[tagTypeFolder.name].push(TagJson as Tag);
+          }
         }
       }
     }
-    
-    await read(dir)
-    return results
-}
+    return tTags;
+  }
 }

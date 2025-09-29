@@ -1,4 +1,4 @@
-import { Component, onMount } from "solid-js";
+import { Component } from "solid-js";
 import { render } from "solid-js/web";
 import DatapackManager from "@classes/datapack/Datapack";
 import { IpcRendererEvent } from 'electron';
@@ -10,13 +10,8 @@ import Explorer from "./modules/Explorer";
 const EditorWindowComponent:Component = () => {
   const receive = window.electron.ipcRenderer.on
   const dpm = new DatapackManager();
-
-  onMount(() => {
-   receive("load-datapack", (_event:IpcRendererEvent, datapack) => {
-     dpm.setData(datapack);
-     console.log("Datapack loaded in editor:", datapack);
-   });
-
+  receive("load-datapack", (_event:IpcRendererEvent, datapack) => {
+    dpm.setData(datapack);
   });
 
   return (

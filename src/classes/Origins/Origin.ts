@@ -12,17 +12,22 @@ export class Origin {
     upgrades: Array<Upgrade>; //Upgrades for the origin
     loadingPriority: number; //Determines the order in which origins are loaded, higher numbers load later and override others with the same ID
 
-    constructor() {
-        this.powers = [];
-        this.icon = "";
-        this.unchoosable = false;
-        this.order = -1;
-        this.impact = 0;
-        this.name = "";
-        this.description = "";
-        this.upgrades = [];
-        this.loadingPriority = 0;
+    constructor();
+    constructor(jsonObject: any);
+    
+    constructor(jsonObject?: any){
+        this.powers = jsonObject["powers"].map() ?? [];
+        this.icon = jsonObject["icon"] ?? { item: "minecraft:stone" };
+        this.unchoosable = jsonObject["unchoosable"] ?? false;
+        this.order = jsonObject["order"] ?? 0;
+        this.impact = jsonObject["impact"] ?? "neutral";
+        this.name = jsonObject["name"] ?? "";
+        this.description = jsonObject["description"] ?? [];
+        this.upgrades = jsonObject["upgrades"] ?? [];
+        this.loadingPriority = jsonObject["loadingPriority"] ?? 0;
     }
+
+
 
     get Order(): number | null {
         return this.order;

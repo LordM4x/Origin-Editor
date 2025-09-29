@@ -56,7 +56,7 @@ async function newEditorWindow(filePath: string, name: string): Promise<void> {
       }
   }
   let tDatapackManager = new DatapackManagerFS();
-  tDatapackManager.loadFromFilesystem(filePath);
+  tDatapackManager.loadDatapackFromPath(filePath);
   let tEditorWindow: EditorWindow = new EditorWindow(tDatapackManager);
 
 
@@ -72,7 +72,7 @@ async function newEditorWindow(filePath: string, name: string): Promise<void> {
     tEditorWindow.maximize();
   });
 
-  tEditorWindow.webContents.on('did-finish-load', () => { tEditorWindow.webContents.send('editor-init', { name, path: filePath }); });
+  tEditorWindow.webContents.on('did-finish-load', () => { tEditorWindow.webContents.send('load-datapack', { name, packManager: tDatapackManager }); });
 
 }
 

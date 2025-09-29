@@ -6,7 +6,6 @@ export interface ExplorerProps {
 }
 
 const Explorer:Component<ExplorerProps> = (props: ExplorerProps) => {
-
     const buildTree = () => {
         return (
         <>
@@ -18,16 +17,17 @@ const Explorer:Component<ExplorerProps> = (props: ExplorerProps) => {
         </>);
     }
 
-    const buildListRecursive = (fileObj) =>{;
+    const buildListRecursive = (fileObj):JSX.Element =>{;
         let tReturn;
         for (const key in fileObj) {
             if (!Object.hasOwn(fileObj, key)) continue;
             const element = fileObj[key];
             tReturn = <>
             <li>{key}</li>
-            <ul>{buildListRecursive(element)}</ul>
+            {Object.keys(element).length > 0 && (
+              <ul>{buildListRecursive(element)}</ul>
+            )}
             </>
-            
         }
 
         return tReturn;

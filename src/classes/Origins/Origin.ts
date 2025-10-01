@@ -16,7 +16,7 @@ export class Origin {
     constructor(jsonObject: any);
     
     constructor(jsonObject?: any){
-        this.powers = jsonObject["powers"].map() ?? [];
+        this.powers = jsonObject["powers"] ?? [];
         this.icon = jsonObject["icon"] ?? { item: "minecraft:stone" };
         this.unchoosable = jsonObject["unchoosable"] ?? false;
         this.order = jsonObject["order"] ?? 0;

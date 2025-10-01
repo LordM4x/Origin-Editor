@@ -127,6 +127,10 @@ export default class DatapackManager {
     return this.datapack.data;
   }
 
+  getDatapack(): DatapackData {
+    return this.datapack;
+  }
+
   getJSON<T = any>(namespace: string, ...pathSegments: string[]): T | undefined {
     if (!this.datapack.data[namespace]) {
       return undefined

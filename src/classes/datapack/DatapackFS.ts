@@ -46,6 +46,7 @@ export class DatapackManagerFS extends DatapackManager {
       for (let namespaceFolder of tNamespaceFolders) {
         let tNamespace = namespaceFolder.name;
         let tNamespacePath = path.join(this.workingDirectoryPath, "data", namespaceFolder.name);
+        this.datapack.data[tNamespace] = {};
         
         let tOrigins: Array<Origin> = await this.readOrigins(path.join(tNamespacePath, "origins"), tNamespace);
         let tPowers: Array<Power> = await this.readPowers(path.join(tNamespacePath, "powers"));
@@ -135,7 +136,8 @@ export class DatapackManagerFS extends DatapackManager {
         let tOriginFile = await this.readJSONFile(path.join(filePath, originFile.name));
         tOrigins.push(new Origin(tOriginFile));
       }
-      this.datapack.data[namespace].origins = tOrigins;
+      
+      this.datapack.data[namespace]["origins"] = tOrigins;
       return tOrigins;
     }
 

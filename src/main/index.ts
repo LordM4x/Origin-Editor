@@ -72,7 +72,7 @@ async function newEditorWindow(filePath: string, name: string): Promise<void> {
     tEditorWindow.maximize();
   });
 
-  tEditorWindow.webContents.on('did-finish-load', () => { tEditorWindow.webContents.send('load-datapack', { name, packManager: tDatapackManager }); });
+  tEditorWindow.webContents.on('did-finish-load', () => { tEditorWindow.webContents.send('load-datapack', { name, datapack: tDatapackManager.getDatapack() }); });
 
 }
 

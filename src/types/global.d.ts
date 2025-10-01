@@ -1,16 +1,7 @@
-// src/types/global.d.ts
-import type { ElectronAPI } from '@electron-toolkit/preload';
-
-export interface CustomAPI {
-  openEditor: () => Promise<void>;
-  onEditorInit: (callback: (data: { name: string; folderPath: string }) => void) => void;
-  selectFile?: () => Promise<string | null>;
-}
+export {};
 
 declare global {
   interface Window {
-    electron: ElectronAPI & CustomAPI;
+    electron: typeof import('@electron-toolkit/preload').electronAPI;
   }
 }
-
-export {};

@@ -33,6 +33,7 @@ export default defineConfig({
           editor: path.resolve(__dirname, "src/renderer/editor.html"),
         },
       }, 
+      sourcemap: true,
       outDir: 'out/renderer'
     }
   },

@@ -8,6 +8,7 @@ export default defineConfig({
       alias: {
         '@': path.resolve(__dirname, './src'),
         '@classes': path.resolve(__dirname, './src/classes'),
+
       },
     },
     plugins: [externalizeDepsPlugin(), ],
@@ -23,6 +24,7 @@ export default defineConfig({
         '@': path.resolve(__dirname, './src'),
         '@classes': path.resolve(__dirname, './src/classes'),
         '@renderer': path.resolve(__dirname, './src/renderer/src'),
+                "@assets": path.resolve("src/renderer/src/assets")
       },
     },
     plugins: [solid()],

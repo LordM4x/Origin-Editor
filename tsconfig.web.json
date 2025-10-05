@@ -16,7 +16,8 @@
       "@renderer/*": [
         "src/renderer/src/*"
       ],
-      "@classes/*": ["src/classes/*"]
+      "@classes/*": ["src/classes/*"],
+      "@assets/*": ["src/renderer/src/assets/*"] 
     },
     "module": "ESNext",
     "moduleResolution": "bundler",

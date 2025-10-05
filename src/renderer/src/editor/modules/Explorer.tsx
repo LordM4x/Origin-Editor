@@ -2,21 +2,21 @@ import DatapackManager from "@classes/datapack/Datapack";
 import { Layer } from "@classes/Origins/Layer";
 import { Origin } from "@classes/Origins/Origin";
 import { Power } from "@classes/Origins/Power";
-import { Component, createEffect, JSX } from "solid-js";
+import { Component, JSX } from "solid-js";
+import fileIcon from '@assets/file-editing-one.svg';
+import arrow from '@assets/arrow.svg';
 
 export interface ExplorerProps {
     datapackManager: DatapackManager;
+    onFileClicked: (pathArray) => void;
 }
 
 const Explorer:Component<ExplorerProps> = (props: ExplorerProps) => { 
-    createEffect(() => {
-        console.log("Explorer updated: \n" + JSON.stringify(props.datapackManager));
-    });
 
     const getFileHTML = (filename: string, indexPath: Array<string>): JSX.Element => {
         return (
             <button class="explorer-file" onClick={() => moveToFile(indexPath)}>
-                 <div class="file-icon"></div> {filename} 
+                 <img class="file-icon" src={fileIcon} alt="file"></img> {filename} 
             </button>
         );
     }
@@ -42,8 +42,10 @@ const Explorer:Component<ExplorerProps> = (props: ExplorerProps) => {
                 tNamespaceElements.push(
                     (<div class="explorer-folder">
                         <details>
-                            <summary>origin_layers</summary>
-                            {tFiles}
+                            <summary> <img class="folder-Arrow" src={arrow} />origin_layers</summary>
+                            <div class="explorer-folder-contents">
+                                {tFiles}
+                            </div>
                         </details>
                     </div>)
                 );
@@ -75,7 +77,7 @@ const Explorer:Component<ExplorerProps> = (props: ExplorerProps) => {
                 tNamespaceElements.push(
                     (<div class="explorer-folder">
                         <details>
-                            <summary>{dataType}</summary>
+                            <summary><img class="folder-Arrow" src={arrow} /> {dataType}</summary>
                             {tFiles}
                         </details>
                     </div>)
@@ -88,8 +90,8 @@ const Explorer:Component<ExplorerProps> = (props: ExplorerProps) => {
             </>;
     }
 
-    const moveToFile = (filename) => {
-        console.log("Moving to file: ", filename);
+    const moveToFile = (indexPath) => {
+        props.onFileClicked(indexPath);
     }
 
     return (

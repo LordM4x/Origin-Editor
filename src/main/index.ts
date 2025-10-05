@@ -22,7 +22,8 @@ function createWindow(): void {
       webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),
       sandbox: false,
-    }
+    },
+    icon: path.join(__dirname, '../../build/icon.png'),
   }
   );
   mainWindow.setMenu(getBaseWindowMenuBar());

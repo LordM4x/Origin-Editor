@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/ExistsCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ExistsCondition": {
+            "properties": {
+                "type": {
+                    "const": "exists",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

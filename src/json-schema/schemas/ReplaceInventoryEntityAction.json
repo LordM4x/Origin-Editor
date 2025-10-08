@@ -1,0 +1,22 @@
+{
+    "$ref": "#/definitions/ReplaceInventoryEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ReplaceInventoryEntityAction": {
+            "properties": {
+                "count": {
+                    "type": "number"
+                },
+                "item": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "replace_inventory",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

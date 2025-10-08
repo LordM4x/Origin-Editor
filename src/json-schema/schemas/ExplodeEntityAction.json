@@ -1,0 +1,32 @@
+{
+    "$ref": "#/definitions/ExplodeEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ExplodeEntityAction": {
+            "properties": {
+                "create_fire": {
+                    "type": "boolean"
+                },
+                "damage_self": {
+                    "type": "boolean"
+                },
+                "destruction_type": {
+                    "enum": [
+                        "break",
+                        "destroy"
+                    ],
+                    "type": "string"
+                },
+                "power": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "explode",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

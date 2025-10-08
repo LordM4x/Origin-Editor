@@ -1,0 +1,22 @@
+{
+    "$ref": "#/definitions/ExecuteCommandEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ExecuteCommandEntityAction": {
+            "properties": {
+                "command": {
+                    "type": "string"
+                },
+                "permission_level": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "execute_command",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

@@ -1,0 +1,376 @@
+{
+    "$ref": "#/definitions/TooltipPower",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "AmountItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "amount",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ArmorValueItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "armor_value",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "Badge": {
+            "properties": {
+                "sprite": {
+                    "type": "string"
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "$ref": "#/definitions/BadgeType"
+                }
+            },
+            "type": "object"
+        },
+        "BadgeType": {
+            "enum": [
+                "origins:sprite",
+                "origins:recipe",
+                "origins:suffix",
+                "origins:prefix",
+                "origins:keybind"
+            ],
+            "type": "string"
+        },
+        "Comparison": {
+            "enum": [
+                "!=",
+                "<",
+                "<=",
+                "==",
+                ">",
+                ">=",
+                "equals"
+            ],
+            "type": "string"
+        },
+        "DurabilityItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "durability",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EmptyItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "empty",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EnchantableItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "enchantable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EnchantmentItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "enchantment": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "enchantment",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EquipmentSlot": {
+            "enum": [
+                "chest",
+                "feet",
+                "head",
+                "legs",
+                "mainhand",
+                "offhand"
+            ],
+            "type": "string"
+        },
+        "FireproofItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "fireproof",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FoodItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "food",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FuelItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "fuel",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HarvestLevelItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "harvest_level",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HasPowerItemCondition": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "has_power",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IngredientItemCondition": {
+            "properties": {
+                "ingredient": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "ingredient",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IsDamageableItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "is_damageable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IsEquippableItemCondition": {
+            "properties": {
+                "equipment_slot": {
+                    "$ref": "#/definitions/EquipmentSlot"
+                },
+                "type": {
+                    "const": "is_equippable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ItemCondition": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/AmountItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/ArmorValueItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/DurabilityItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/EmptyItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/EnchantableItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/EnchantmentItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/FireproofItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/FoodItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/FuelItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/HarvestLevelItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/HasPowerItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/IngredientItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/IsDamageableItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/IsEquippableItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/MeatItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/NBTItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/PowerCountItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/RelativeDurabilityItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/SmeltableItemCondition"
+                }
+            ]
+        },
+        "MeatItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "meat",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "NBTItemCondition": {
+            "properties": {
+                "nbt": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "nbt",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PowerCountItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "power_count",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RelativeDurabilityItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "relative_durability",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SmeltableItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "smeltable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "TooltipPower": {
+            "properties": {
+                "badges": {
+                    "items": {
+                        "$ref": "#/definitions/Badge"
+                    },
+                    "type": "array"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "hidden": {
+                    "type": "boolean"
+                },
+                "item_condition": {
+                    "$ref": "#/definitions/ItemCondition"
+                },
+                "loading_priority": {
+                    "type": "number"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "tooltip",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

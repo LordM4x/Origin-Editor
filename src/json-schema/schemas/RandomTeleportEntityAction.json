@@ -1,0 +1,25 @@
+{
+    "$ref": "#/definitions/RandomTeleportEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "RandomTeleportEntityAction": {
+            "properties": {
+                "avoid_fluids": {
+                    "type": "boolean"
+                },
+                "max_radius": {
+                    "type": "number"
+                },
+                "min_radius": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "random_teleport",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

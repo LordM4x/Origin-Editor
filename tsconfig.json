@@ -2,7 +2,8 @@
   "declaration": false,
   "files": [],
   "references": [{ "path": "./tsconfig.node.json" }, { "path": "./tsconfig.web.json" }],
-  "include": ["src/types", "src/classes", "../resources"],
+  "include": ["src/types/global.d.ts", "src/classes", "../resources"],
+  "exclude": ["src/json-schema/generator.js", "**/*.d.ts", "out", "node_modules"],
   "compilerOptions": {
     "target": "ES2020",
     "lib": ["ES2020", "DOM", "DOM.Iterable"],

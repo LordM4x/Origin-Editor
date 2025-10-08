@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/ExtinguishEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ExtinguishEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "extinguish",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

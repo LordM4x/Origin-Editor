@@ -1,0 +1,25 @@
+{
+    "$ref": "#/definitions/ApplyEffectEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ApplyEffectEntityAction": {
+            "properties": {
+                "amplifier": {
+                    "type": "number"
+                },
+                "duration": {
+                    "type": "number"
+                },
+                "effect": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "apply_effect",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/SetInLoveBiEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "SetInLoveBiEntityAction": {
+            "properties": {
+                "duration": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "set_in_love",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

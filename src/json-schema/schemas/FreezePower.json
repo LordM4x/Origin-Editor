@@ -1,0 +1,79 @@
+{
+    "$ref": "#/definitions/FreezePower",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "Badge": {
+            "properties": {
+                "sprite": {
+                    "type": "string"
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "$ref": "#/definitions/BadgeType"
+                }
+            },
+            "type": "object"
+        },
+        "BadgeType": {
+            "enum": [
+                "origins:sprite",
+                "origins:recipe",
+                "origins:suffix",
+                "origins:prefix",
+                "origins:keybind"
+            ],
+            "type": "string"
+        },
+        "FreezePower": {
+            "properties": {
+                "badges": {
+                    "items": {
+                        "$ref": "#/definitions/Badge"
+                    },
+                    "type": "array"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "hidden": {
+                    "type": "boolean"
+                },
+                "loading_priority": {
+                    "type": "number"
+                },
+                "modifier": {
+                    "properties": {
+                        "operation": {
+                            "$ref": "#/definitions/MathOperation"
+                        },
+                        "value": {
+                            "type": "number"
+                        }
+                    },
+                    "type": "object"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "freeze",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "MathOperation": {
+            "enum": [
+                "%",
+                "*",
+                "+",
+                "-",
+                "/"
+            ],
+            "type": "string"
+        }
+    }
+}
+

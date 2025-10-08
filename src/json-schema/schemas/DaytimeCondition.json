@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/DaytimeCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "DaytimeCondition": {
+            "properties": {
+                "type": {
+                    "const": "daytime",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

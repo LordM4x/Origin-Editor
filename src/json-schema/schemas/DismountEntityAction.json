@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/DismountEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "DismountEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "dismount",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

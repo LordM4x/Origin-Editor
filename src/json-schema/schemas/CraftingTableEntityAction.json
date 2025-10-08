@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/CraftingTableEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "CraftingTableEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "crafting_table",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

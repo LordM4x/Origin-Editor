@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/ClearEffectEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ClearEffectEntityAction": {
+            "properties": {
+                "effect": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "clear_effect",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

@@ -1,0 +1,22 @@
+{
+    "$ref": "#/definitions/GiveEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "GiveEntityAction": {
+            "properties": {
+                "count": {
+                    "type": "number"
+                },
+                "item": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "give",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

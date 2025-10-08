@@ -1,0 +1,34 @@
+{
+    "$ref": "#/definitions/FoodLevelCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "Comparison": {
+            "enum": [
+                "!=",
+                "<",
+                "<=",
+                "==",
+                ">",
+                ">=",
+                "equals"
+            ],
+            "type": "string"
+        },
+        "FoodLevelCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "food_level",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

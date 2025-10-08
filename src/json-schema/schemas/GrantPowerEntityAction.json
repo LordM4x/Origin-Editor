@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/GrantPowerEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "GrantPowerEntityAction": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "grant_power",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

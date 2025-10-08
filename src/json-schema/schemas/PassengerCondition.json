@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/PassengerCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "PassengerCondition": {
+            "properties": {
+                "type": {
+                    "const": "passenger",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

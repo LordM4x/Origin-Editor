@@ -1,0 +1,148 @@
+{
+    "$ref": "#/definitions/Advancement",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "Advancement": {
+            "properties": {
+                "criteria": {
+                    "additionalProperties": {
+                        "properties": {
+                            "conditions": {
+                                "additionalProperties": {},
+                                "type": "object"
+                            },
+                            "trigger": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "type": "object"
+                },
+                "display": {
+                    "properties": {
+                        "announce_to_chat": {
+                            "type": "boolean"
+                        },
+                        "background": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "anyOf": [
+                                {
+                                    "properties": {
+                                        "translate": {
+                                            "type": "string"
+                                        },
+                                        "with": {
+                                            "items": {
+                                                "type": [
+                                                    "string",
+                                                    "number",
+                                                    "boolean"
+                                                ]
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "frame": {
+                            "enum": [
+                                "challenge",
+                                "goal",
+                                "task"
+                            ],
+                            "type": "string"
+                        },
+                        "hidden": {
+                            "type": "boolean"
+                        },
+                        "icon": {
+                            "properties": {
+                                "item": {
+                                    "type": "string"
+                                },
+                                "nbt": {
+                                    "type": "string"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        "show_toast": {
+                            "type": "boolean"
+                        },
+                        "title": {
+                            "anyOf": [
+                                {
+                                    "properties": {
+                                        "translate": {
+                                            "type": "string"
+                                        },
+                                        "with": {
+                                            "items": {
+                                                "type": [
+                                                    "string",
+                                                    "number",
+                                                    "boolean"
+                                                ]
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "type": "object"
+                },
+                "parent": {
+                    "type": "string"
+                },
+                "requirements": {
+                    "items": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "type": "array"
+                },
+                "rewards": {
+                    "properties": {
+                        "experience": {
+                            "type": "number"
+                        },
+                        "function": {
+                            "type": "string"
+                        },
+                        "loot": {
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        "recipes": {
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "type": "object"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

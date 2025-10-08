@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/ElytraFlightPossibleCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ElytraFlightPossibleCondition": {
+            "properties": {
+                "type": {
+                    "const": "elytra_flight_possible",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

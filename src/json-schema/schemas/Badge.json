@@ -1,0 +1,31 @@
+{
+    "$ref": "#/definitions/Badge",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "Badge": {
+            "properties": {
+                "sprite": {
+                    "type": "string"
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "$ref": "#/definitions/BadgeType"
+                }
+            },
+            "type": "object"
+        },
+        "BadgeType": {
+            "enum": [
+                "origins:sprite",
+                "origins:recipe",
+                "origins:suffix",
+                "origins:prefix",
+                "origins:keybind"
+            ],
+            "type": "string"
+        }
+    }
+}
+

@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/ExposedToSkyCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ExposedToSkyCondition": {
+            "properties": {
+                "type": {
+                    "const": "exposed_to_sky",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

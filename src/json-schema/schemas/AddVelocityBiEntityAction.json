@@ -1,0 +1,25 @@
+{
+    "$ref": "#/definitions/AddVelocityBiEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "AddVelocityBiEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "add_velocity",
+                    "type": "string"
+                },
+                "x": {
+                    "type": "number"
+                },
+                "y": {
+                    "type": "number"
+                },
+                "z": {
+                    "type": "number"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

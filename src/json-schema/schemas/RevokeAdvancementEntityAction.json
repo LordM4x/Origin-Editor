@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/RevokeAdvancementEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "RevokeAdvancementEntityAction": {
+            "properties": {
+                "advancement": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "revoke_advancement",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/AdvancementCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "AdvancementCondition": {
+            "properties": {
+                "advancement": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "advancement",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

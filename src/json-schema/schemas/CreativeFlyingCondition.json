@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/CreativeFlyingCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "CreativeFlyingCondition": {
+            "properties": {
+                "type": {
+                    "const": "creative_flying",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

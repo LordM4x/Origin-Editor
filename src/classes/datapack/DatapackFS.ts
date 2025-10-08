@@ -184,7 +184,6 @@ export class DatapackManagerFS extends DatapackManager {
   async readPowers(filePath: string): Promise<Array<Power>> {
     let tExists = await this.folderExists(filePath)
     if (!tExists) {
-      console.log(`Parent folder does not exist: ${path.dirname(filePath)}`);
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tPowerFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
@@ -221,7 +220,6 @@ export class DatapackManagerFS extends DatapackManager {
 
   async readAdvancements(filePath: string): Promise<any> {
     if (!(await this.folderExists(filePath))) {
-      console.log(`Parent folder does not exist: ${path.dirname(filePath)}`);
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tAdvancementFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
@@ -238,7 +236,6 @@ export class DatapackManagerFS extends DatapackManager {
   }
   async readLootTables(filePath: string): Promise<Array<LootTable>> {
     if (!(await this.folderExists(filePath))) {
-      console.log(`Parent folder does not exist: ${path.dirname(filePath)}`);
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tLootTableFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
@@ -255,7 +252,6 @@ export class DatapackManagerFS extends DatapackManager {
   }
   async readTags(filePath: string): Promise<{ [tagNamespace: string]: Tag[] }> {
     if (!(await this.folderExists(filePath))) {
-      console.log(`Parent folder does not exist: ${path.dirname(filePath)}`);
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tTagTypeFolders: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true }).catch(() => []);

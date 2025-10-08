@@ -8,6 +8,9 @@
     "src/classes/**/*",
     "src/types/*"
     ],
+  "exclude": [
+    "src/classes/expose.ts"
+  ],
   "compilerOptions": {
     "composite": true,
     "jsxImportSource": "solid-js",
@@ -17,7 +20,8 @@
         "src/renderer/src/*"
       ],
       "@classes/*": ["src/classes/*"],
-      "@assets/*": ["src/renderer/src/assets/*"] 
+      "@assets/*": ["src/renderer/src/assets/*"],
+      "@schemas/*": ["src/json-schema/schemas/*"]
     },
     "module": "ESNext",
     "moduleResolution": "bundler",

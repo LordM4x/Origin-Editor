@@ -1,0 +1,2164 @@
+{
+    "$ref": "#/definitions/AttributeModifyTransferPower",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "AbilityCondition": {
+            "properties": {
+                "ability": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "ability",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AdjacentBlockCondition": {
+            "properties": {
+                "condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "direction": {
+                    "enum": [
+                        "down",
+                        "east",
+                        "north",
+                        "south",
+                        "up",
+                        "west"
+                    ],
+                    "type": "string"
+                },
+                "type": {
+                    "const": "adjacent",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AdvancementCondition": {
+            "properties": {
+                "advancement": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "advancement",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AirCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "air",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AlwaysTrueBiomeCondition": {
+            "properties": {
+                "type": {
+                    "const": "always_true",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AmountItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "amount",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AndBiomeCondition": {
+            "properties": {
+                "conditions": {
+                    "items": {
+                        "$ref": "#/definitions/BiomeCondition"
+                    },
+                    "type": "array"
+                },
+                "type": {
+                    "const": "and",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ArmorValueItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "armor_value",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AttachableBlockCondition": {
+            "properties": {
+                "condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "type": {
+                    "const": "attachable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AttributeCondition": {
+            "properties": {
+                "attribute": {
+                    "type": "string"
+                },
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "attribute",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AttributeModifierTypes": {
+            "enum": [
+                "addition",
+                "multiply_base",
+                "multiply_total"
+            ],
+            "type": "string"
+        },
+        "AttributeModifyTransferPower": {
+            "properties": {
+                "attribute": {
+                    "type": "string"
+                },
+                "badges": {
+                    "items": {
+                        "$ref": "#/definitions/Badge"
+                    },
+                    "type": "array"
+                },
+                "condition": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/AbilityCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/AdvancementCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/AirCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/AttributeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/BlockCollisionCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/BlockInRadiusCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/BrightnessCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/ClimbingCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/CollidedHorizontallyCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/CommandCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/CreativeFlyingCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/DaytimeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/DimensionCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/DistanceFromCoordinatesCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/ElytraFlightPossibleCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/EnchantmentCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/EntityGroupCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/EntityTypeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/EquippedItemCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/ExistsCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/ExposedToSkyCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/ExposedToSunCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/FallDistanceCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/FallFlyingCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/FluidHeightCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/FoodLevelCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/GamemodeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/GlowingCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/HealthCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/InBlockAnywhereCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/InBlockCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/InRainCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/InSnowCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/InTagCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/InThunderstormCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/InventoryCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/InvisibleCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/LivingCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/MovingCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/NBTCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/OnBlockCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/OnFireCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/OriginCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/PassengerRecursiveCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/PassengerCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/PowerActiveCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/PowerTypeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/PowerCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/PredicateCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/RaycastCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/RelativeHealthCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/ResourceCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/SaturationLevelCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/ScoreboardCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/SetSizeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/SneakingCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/SprintingCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/StatusEffectCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/SubmergedInCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/SwimmingCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/TamedCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/TimeOfDayCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/UsingEffectiveToolCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/UsingItemCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/XpLevelsCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/XpPointsCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/AlwaysTrueBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/AndBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/BiomeBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/BlockInRadiusBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/BrightnessBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/CategoryBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/DistanceFromCoordinatesBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/ElevationBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/FluidBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/HeightBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/InTagBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/LightLevelBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/OrBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/PrecipitationBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/TemperatureBiomeCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/RidingRecursiveCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/RidingRootCondition"
+                        },
+                        {
+                            "$ref": "#/definitions/RidingCondition"
+                        }
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                },
+                "hidden": {
+                    "type": "boolean"
+                },
+                "loading_priority": {
+                    "type": "number"
+                },
+                "modifier": {
+                    "properties": {
+                        "operation": {
+                            "$ref": "#/definitions/AttributeModifierTypes"
+                        },
+                        "value": {
+                            "type": "number"
+                        }
+                    },
+                    "type": "object"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "source": {
+                    "properties": {
+                        "amount": {
+                            "type": "number"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "operation": {
+                            "enum": [
+                                "%",
+                                "*",
+                                "+",
+                                "-",
+                                "/"
+                            ],
+                            "type": "string"
+                        }
+                    },
+                    "type": "object"
+                },
+                "type": {
+                    "const": "attribute_modify_transfer",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "Badge": {
+            "properties": {
+                "sprite": {
+                    "type": "string"
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "$ref": "#/definitions/BadgeType"
+                }
+            },
+            "type": "object"
+        },
+        "BadgeType": {
+            "enum": [
+                "origins:sprite",
+                "origins:recipe",
+                "origins:suffix",
+                "origins:prefix",
+                "origins:keybind"
+            ],
+            "type": "string"
+        },
+        "BiomeBiomeCondition": {
+            "properties": {
+                "biome": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "biome",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BiomeCondition": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/AlwaysTrueBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/AndBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/BiomeBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/BlockInRadiusBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/BrightnessBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/CategoryBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/DistanceFromCoordinatesBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/ElevationBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/FluidBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/HeightBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/InTagBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/LightLevelBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/OrBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/PrecipitationBiomeCondition"
+                },
+                {
+                    "$ref": "#/definitions/TemperatureBiomeCondition"
+                }
+            ]
+        },
+        "BlastResistanceBlockCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "blast_resistance",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BlockBlockCondition": {
+            "properties": {
+                "block": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "block",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BlockCollisionCondition": {
+            "properties": {
+                "block_condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "type": {
+                    "const": "block_collision",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BlockCondition": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/AdjacentBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/AttachableBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/BlastResistanceBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/BlockEntityBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/BlockStateBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/BlockBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/CommandBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/DistanceFromCoordinatesBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/ExposedToSkyBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/FluidBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/HardnessBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/HeightBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/InTagBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/LightBlockingBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/LightLevelBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/MovementBlockingBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/NBTBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/ReplaceableBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/SlipperinessBlockCondition"
+                },
+                {
+                    "$ref": "#/definitions/WaterLoggableBlockCondition"
+                }
+            ]
+        },
+        "BlockEntityBlockCondition": {
+            "properties": {
+                "condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "type": {
+                    "const": "block_entity",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BlockInRadiusBiomeCondition": {
+            "properties": {
+                "block_condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "radius": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "block_in_radius",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BlockInRadiusCondition": {
+            "properties": {
+                "block_condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "radius": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "block_in_radius",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BlockStateBlockCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                    ]
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "property": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "block_state",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BrightnessBiomeCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "brightness",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BrightnessCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "brightness",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "CategoryBiomeCondition": {
+            "properties": {
+                "category": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "category",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ClimbingCondition": {
+            "properties": {
+                "type": {
+                    "const": "climbing",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "CollidedHorizontallyCondition": {
+            "properties": {
+                "type": {
+                    "const": "collided_horizontally",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "CommandBlockCondition": {
+            "properties": {
+                "command": {
+                    "type": "string"
+                },
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "command",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "CommandCondition": {
+            "properties": {
+                "command": {
+                    "type": "string"
+                },
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "command",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "Comparison": {
+            "enum": [
+                "!=",
+                "<",
+                "<=",
+                "==",
+                ">",
+                ">=",
+                "equals"
+            ],
+            "type": "string"
+        },
+        "CreativeFlyingCondition": {
+            "properties": {
+                "type": {
+                    "const": "creative_flying",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DaytimeCondition": {
+            "properties": {
+                "type": {
+                    "const": "daytime",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DimensionCondition": {
+            "properties": {
+                "dimension": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "dimension",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DistanceFromCoordinatesBiomeCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "coordinates": {
+                    "items": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ],
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "type": {
+                    "const": "distance_from_coordinates",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DistanceFromCoordinatesBlockCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "coordinates": {
+                    "items": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ],
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "type": {
+                    "const": "distance_from_coordinates",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DistanceFromCoordinatesCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "coordinates": {
+                    "items": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ],
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "type": {
+                    "const": "distance_from_coordinates",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DurabilityItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "durability",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ElevationBiomeCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "elevation",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ElytraFlightPossibleCondition": {
+            "properties": {
+                "type": {
+                    "const": "elytra_flight_possible",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EmptyItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "empty",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EnchantableItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "enchantable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EnchantmentCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "enchantment": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "enchantment",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EnchantmentItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "enchantment": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "enchantment",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EntityGroupCondition": {
+            "properties": {
+                "group": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "entity_group",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EntityTypeCondition": {
+            "properties": {
+                "entity_type": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "entity_type",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EquipmentSlot": {
+            "enum": [
+                "chest",
+                "feet",
+                "head",
+                "legs",
+                "mainhand",
+                "offhand"
+            ],
+            "type": "string"
+        },
+        "EquippedItemCondition": {
+            "properties": {
+                "equipment_slot": {
+                    "$ref": "#/definitions/EquipmentSlot"
+                },
+                "item_condition": {
+                    "$ref": "#/definitions/ItemCondition"
+                },
+                "type": {
+                    "const": "equipped_item",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExistsCondition": {
+            "properties": {
+                "type": {
+                    "const": "exists",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExposedToSkyBlockCondition": {
+            "properties": {
+                "type": {
+                    "const": "exposed_to_sky",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExposedToSkyCondition": {
+            "properties": {
+                "type": {
+                    "const": "exposed_to_sky",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExposedToSunCondition": {
+            "properties": {
+                "type": {
+                    "const": "exposed_to_sun",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FallDistanceCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "fall_distance",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FallFlyingCondition": {
+            "properties": {
+                "type": {
+                    "const": "fall_flying",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FireproofItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "fireproof",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FluidBiomeCondition": {
+            "properties": {
+                "fluid": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "fluid",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FluidBlockCondition": {
+            "properties": {
+                "fluid": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "fluid",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FluidHeightCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "fluid": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "fluid_height",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FoodItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "food",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FoodLevelCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "food_level",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FuelItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "fuel",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "GamemodeCondition": {
+            "properties": {
+                "gamemode": {
+                    "enum": [
+                        "adventure",
+                        "creative",
+                        "spectator",
+                        "survival"
+                    ],
+                    "type": "string"
+                },
+                "type": {
+                    "const": "gamemode",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "GlowingCondition": {
+            "properties": {
+                "type": {
+                    "const": "glowing",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HardnessBlockCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "hardness",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HarvestLevelItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "harvest_level",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HasPowerItemCondition": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "has_power",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HealthCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "health",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HeightBiomeCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "height",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HeightBlockCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "height",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InBlockAnywhereCondition": {
+            "properties": {
+                "block_condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "type": {
+                    "const": "in_block_anywhere",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InBlockCondition": {
+            "properties": {
+                "block_condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "type": {
+                    "const": "in_block",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InRainCondition": {
+            "properties": {
+                "type": {
+                    "const": "in_rain",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InSnowCondition": {
+            "properties": {
+                "type": {
+                    "const": "in_snow",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InTagBiomeCondition": {
+            "properties": {
+                "tag": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "in_tag",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InTagBlockCondition": {
+            "properties": {
+                "tag": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "in_tag",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InTagCondition": {
+            "properties": {
+                "tag": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "in_tag",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InThunderstormCondition": {
+            "properties": {
+                "type": {
+                    "const": "in_thunderstorm",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IngredientItemCondition": {
+            "properties": {
+                "ingredient": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "ingredient",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InventoryCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "item_condition": {
+                    "$ref": "#/definitions/ItemCondition"
+                },
+                "type": {
+                    "const": "inventory",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InvisibleCondition": {
+            "properties": {
+                "type": {
+                    "const": "invisible",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IsDamageableItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "is_damageable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "IsEquippableItemCondition": {
+            "properties": {
+                "equipment_slot": {
+                    "$ref": "#/definitions/EquipmentSlot"
+                },
+                "type": {
+                    "const": "is_equippable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ItemCondition": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/AmountItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/ArmorValueItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/DurabilityItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/EmptyItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/EnchantableItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/EnchantmentItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/FireproofItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/FoodItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/FuelItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/HarvestLevelItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/HasPowerItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/IngredientItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/IsDamageableItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/IsEquippableItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/MeatItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/NBTItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/PowerCountItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/RelativeDurabilityItemCondition"
+                },
+                {
+                    "$ref": "#/definitions/SmeltableItemCondition"
+                }
+            ]
+        },
+        "LightBlockingBlockCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "light_blocking",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "LightLevelBiomeCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "light_level",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "LightLevelBlockCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "light_level",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "LivingCondition": {
+            "properties": {
+                "type": {
+                    "const": "living",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "MeatItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "meat",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "MovementBlockingBlockCondition": {
+            "properties": {
+                "type": {
+                    "const": "movement_blocking",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "MovingCondition": {
+            "properties": {
+                "type": {
+                    "const": "moving",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "NBTBlockCondition": {
+            "properties": {
+                "nbt": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "nbt",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "NBTCondition": {
+            "properties": {
+                "nbt": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "nbt",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "NBTItemCondition": {
+            "properties": {
+                "nbt": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "nbt",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "OnBlockCondition": {
+            "properties": {
+                "block_condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "type": {
+                    "const": "on_block",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "OnFireCondition": {
+            "properties": {
+                "type": {
+                    "const": "on_fire",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "OrBiomeCondition": {
+            "properties": {
+                "conditions": {
+                    "items": {
+                        "$ref": "#/definitions/BiomeCondition"
+                    },
+                    "type": "array"
+                },
+                "type": {
+                    "const": "or",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "OriginCondition": {
+            "properties": {
+                "layer": {
+                    "type": "string"
+                },
+                "origin": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "origin",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PassengerCondition": {
+            "properties": {
+                "type": {
+                    "const": "passenger",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PassengerRecursiveCondition": {
+            "properties": {
+                "type": {
+                    "const": "passenger_recursive",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PowerActiveCondition": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "power_active",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PowerCondition": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "power",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PowerCountItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "power_count",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PowerTypeCondition": {
+            "properties": {
+                "power_type": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "power_type",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PrecipitationBiomeCondition": {
+            "properties": {
+                "precipitation": {
+                    "enum": [
+                        "none",
+                        "rain",
+                        "snow"
+                    ],
+                    "type": "string"
+                },
+                "type": {
+                    "const": "precipitation",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PredicateCondition": {
+            "properties": {
+                "predicate": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "predicate",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RaycastCondition": {
+            "properties": {
+                "block_condition": {
+                    "$ref": "#/definitions/BlockCondition"
+                },
+                "distance": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "raycast",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RelativeDurabilityItemCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "relative_durability",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RelativeHealthCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "relative_health",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ReplaceableBlockCondition": {
+            "properties": {
+                "type": {
+                    "const": "replaceable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ResourceCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "resource": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "resource",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RidingCondition": {
+            "properties": {
+                "type": {
+                    "const": "riding",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RidingRecursiveCondition": {
+            "properties": {
+                "type": {
+                    "const": "riding_recursive",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RidingRootCondition": {
+            "properties": {
+                "type": {
+                    "const": "riding_root",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SaturationLevelCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "saturation_level",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ScoreboardCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "objective": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "scoreboard",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SetSizeCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "set": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "set_size",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SlipperinessBlockCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "slipperiness",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SmeltableItemCondition": {
+            "properties": {
+                "type": {
+                    "const": "smeltable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SneakingCondition": {
+            "properties": {
+                "type": {
+                    "const": "sneaking",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SprintingCondition": {
+            "properties": {
+                "type": {
+                    "const": "sprinting",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "StatusEffectCondition": {
+            "properties": {
+                "amplifier": {
+                    "type": "number"
+                },
+                "effect": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "status_effect",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SubmergedInCondition": {
+            "properties": {
+                "fluid": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "submerged_in",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SwimmingCondition": {
+            "properties": {
+                "type": {
+                    "const": "swimming",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "TamedCondition": {
+            "properties": {
+                "type": {
+                    "const": "tamed",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "TemperatureBiomeCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "temperature",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "TimeOfDayCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "time_of_day",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "UsingEffectiveToolCondition": {
+            "properties": {
+                "type": {
+                    "const": "using_effective_tool",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "UsingItemCondition": {
+            "properties": {
+                "item_condition": {
+                    "$ref": "#/definitions/ItemCondition"
+                },
+                "type": {
+                    "const": "using_item",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "WaterLoggableBlockCondition": {
+            "properties": {
+                "type": {
+                    "const": "water_loggable",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "XpLevelsCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "xp_levels",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "XpPointsCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "xp_points",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

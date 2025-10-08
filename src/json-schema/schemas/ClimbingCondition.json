@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/ClimbingCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ClimbingCondition": {
+            "properties": {
+                "type": {
+                    "const": "climbing",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

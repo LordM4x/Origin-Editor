@@ -1,0 +1,34 @@
+{
+    "$ref": "#/definitions/HealthCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "Comparison": {
+            "enum": [
+                "!=",
+                "<",
+                "<=",
+                "==",
+                ">",
+                ">=",
+                "equals"
+            ],
+            "type": "string"
+        },
+        "HealthCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "health",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

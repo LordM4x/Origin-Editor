@@ -1,0 +1,22 @@
+{
+    "$ref": "#/definitions/AddXpEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "AddXpEntityAction": {
+            "properties": {
+                "levels": {
+                    "type": "number"
+                },
+                "points": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "add_xp",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

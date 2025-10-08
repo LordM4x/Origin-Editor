@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/EntityBiomeCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "EntityBiomeCondition": {
+            "properties": {
+                "biome": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "biome",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

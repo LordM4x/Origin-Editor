@@ -1,0 +1,41 @@
+{
+    "$ref": "#/definitions/ModifyInventoryEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ModifyInventoryEntityAction": {
+            "properties": {
+                "action": {
+                    "enum": [
+                        "add",
+                        "remove",
+                        "replace"
+                    ],
+                    "type": "string"
+                },
+                "amount": {
+                    "type": "number"
+                },
+                "item": {
+                    "type": "string"
+                },
+                "slot": {
+                    "enum": [
+                        "chest",
+                        "feet",
+                        "head",
+                        "legs",
+                        "mainhand",
+                        "offhand"
+                    ],
+                    "type": "string"
+                },
+                "type": {
+                    "const": "modify_inventory",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

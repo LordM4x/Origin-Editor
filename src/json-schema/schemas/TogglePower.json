@@ -1,0 +1,69 @@
+{
+    "$ref": "#/definitions/TogglePower",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "Badge": {
+            "properties": {
+                "sprite": {
+                    "type": "string"
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "$ref": "#/definitions/BadgeType"
+                }
+            },
+            "type": "object"
+        },
+        "BadgeType": {
+            "enum": [
+                "origins:sprite",
+                "origins:recipe",
+                "origins:suffix",
+                "origins:prefix",
+                "origins:keybind"
+            ],
+            "type": "string"
+        },
+        "TogglePower": {
+            "properties": {
+                "active_by_default": {
+                    "type": "boolean"
+                },
+                "badges": {
+                    "items": {
+                        "$ref": "#/definitions/Badge"
+                    },
+                    "type": "array"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "hidden": {
+                    "type": "boolean"
+                },
+                "key": {
+                    "properties": {
+                        "key": {
+                            "type": "string"
+                        }
+                    },
+                    "type": "object"
+                },
+                "loading_priority": {
+                    "type": "number"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "toggle",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/InvisibleCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "InvisibleCondition": {
+            "properties": {
+                "type": {
+                    "const": "invisible",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

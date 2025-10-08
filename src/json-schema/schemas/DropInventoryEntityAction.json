@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/DropInventoryEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "DropInventoryEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "drop_inventory",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

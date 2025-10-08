@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/InSnowCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "InSnowCondition": {
+            "properties": {
+                "type": {
+                    "const": "in_snow",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

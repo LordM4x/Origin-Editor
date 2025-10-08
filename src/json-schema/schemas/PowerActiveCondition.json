@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/PowerActiveCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "PowerActiveCondition": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "power_active",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

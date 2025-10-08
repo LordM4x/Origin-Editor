@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/ExposedToSunCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ExposedToSunCondition": {
+            "properties": {
+                "type": {
+                    "const": "exposed_to_sun",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

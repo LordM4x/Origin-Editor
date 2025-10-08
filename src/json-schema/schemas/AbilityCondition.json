@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/AbilityCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "AbilityCondition": {
+            "properties": {
+                "ability": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "ability",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

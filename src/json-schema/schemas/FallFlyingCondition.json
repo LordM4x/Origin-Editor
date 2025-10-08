@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/FallFlyingCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "FallFlyingCondition": {
+            "properties": {
+                "type": {
+                    "const": "fall_flying",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

@@ -1,0 +1,34 @@
+{
+    "$ref": "#/definitions/AirCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "AirCondition": {
+            "properties": {
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "type": {
+                    "const": "air",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "Comparison": {
+            "enum": [
+                "!=",
+                "<",
+                "<=",
+                "==",
+                ">",
+                ">=",
+                "equals"
+            ],
+            "type": "string"
+        }
+    }
+}
+

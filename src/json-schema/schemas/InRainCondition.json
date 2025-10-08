@@ -1,0 +1,16 @@
+{
+    "$ref": "#/definitions/InRainCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "InRainCondition": {
+            "properties": {
+                "type": {
+                    "const": "in_rain",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

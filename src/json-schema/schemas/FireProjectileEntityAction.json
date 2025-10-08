@@ -1,0 +1,28 @@
+{
+    "$ref": "#/definitions/FireProjectileEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "FireProjectileEntityAction": {
+            "properties": {
+                "divergence": {
+                    "type": "number"
+                },
+                "entity_type": {
+                    "type": "string"
+                },
+                "speed": {
+                    "type": "number"
+                },
+                "tag": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "fire_projectile",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

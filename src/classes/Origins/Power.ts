@@ -1405,4 +1405,129 @@ export type PreventPower =
     | PreventSprintingPower;
 //#endregion
 
-export type AnyPower = RegularPower | ActionPower | ModifyPower | PreventPower;
+// Mapping type: tuple union of [PowerType, Interface]
+export type TypesToInterfaceMap = 
+    [PowerType.ATTRIBUTE_MODIFY_TRANSFER, AttributeModifyTransferPower] |
+    [PowerType.ATTRIBUTE, AttributePower] |
+    [PowerType.BURN, BurnPower] |
+    [PowerType.CLIMBING, ClimbingPower] |
+    [PowerType.CONDITIONED_ATTRIBUTE, ConditionedAttributePower] |
+    [PowerType.CONDITIONED_RESTRICT_ARMOR, ConditionedRestrictArmorPower] |
+    [PowerType.COOLDOWN, CooldownPower] |
+    [PowerType.CREATIVE_FLIGHT, CreativeFlightPower] |
+    [PowerType.DAMAGE_OVER_TIME, DamageOverTimePower] |
+    [PowerType.DISABLE_REGEN, DisableRegenPower] |
+    [PowerType.EDIBLE_ITEM, EdibleItemPower] |
+    [PowerType.EFFECT_IMMUNITY, EffectImmunityPower] |
+    [PowerType.ELYTRA_FLIGHT, ElytraFlightPower] |
+    [PowerType.ENTITY_GLOW, EntityGlowPower] |
+    [PowerType.ENTITY_GROUP, EntityGroupPower] |
+    [PowerType.ENTITY_SET, EntitySetPower] |
+    [PowerType.EXHAUST, ExhaustPower] |
+    [PowerType.FIRE_IMMUNITY, FireImmunityPower] |
+    [PowerType.FIRE_PROJECTILE, FireProjectilePower] |
+    [PowerType.FREEZE, FreezePower] |
+    [PowerType.GAME_EVENT_LISTENER, GameEventListenerPower] |
+    [PowerType.GROUNDED, GroundedPower] |
+    [PowerType.IGNORE_WATER, IgnoreWaterPower] |
+    [PowerType.INVENTORY, InventoryPower] |
+    [PowerType.INVISIBILITY, InvisibilityPower] |
+    [PowerType.INVULNERABILITY, InvulnerabilityPower] |
+    [PowerType.ITEM_ON_ITEM, ItemOnItemPower] |
+    [PowerType.KEEP_INVENTORY, KeepInventoryPower] |
+    [PowerType.LAUNCH, LaunchPower] |
+    [PowerType.LAVA_VISION, LavaVisionPower] |
+    [PowerType.MODEL_COLOR, ModelColorPower] |
+    [PowerType.MULTIPLE, MultiplePower] |
+    [PowerType.NIGHT_VISION, NightVisionPower] |
+    [PowerType.OVERLAY, OverlayPower] |
+    [PowerType.PARTICLE, ParticlePower] |
+    [PowerType.PHASING, PhasingPower] |
+    [PowerType.RECIPE, RecipePower] |
+    [PowerType.REPLACE_LOOT_TABLE, ReplaceLootTablePower] |
+    [PowerType.RESOURCE, ResourcePower] |
+    [PowerType.RESTRICT_ARMOR, RestrictArmorPower] |
+    [PowerType.SELF_GLOW, SelfGlowPower] |
+    [PowerType.SHADER, ShaderPower] |
+    [PowerType.SHAKING, ShakingPower] |
+    [PowerType.SIMPLE, SimplePower] |
+    [PowerType.STACKING_STATUS_EFFECT, StackingStatusEffectPower] |
+    [PowerType.STARTING_EQUIPMENT, StartingEquipmentPower] |
+    [PowerType.STATUS_BAR_TEXTURE, StatusBarTexturePower] |
+    [PowerType.SWIMMING, SwimmingPower] |
+    [PowerType.TOGGLE_NIGHT_VISION, ToggleNightVisionPower] |
+    [PowerType.TOGGLE, TogglePower] |
+    [PowerType.TOOLTIP, TooltipPower] |
+    [PowerType.WALK_ON_FLUID, WalkOnFluidPower] |
+    [PowerType.ACTION_ON_BEING_USED, ActionOnBeingUsedPower] |
+    [PowerType.ACTION_ON_BLOCK_BREAK, ActionOnBlockBreakPower] |
+    [PowerType.ACTION_ON_BLOCK_PLACE, ActionOnBlockPlacePower] |
+    [PowerType.ACTION_ON_BLOCK_USE, ActionOnBlockUsePower] |
+    [PowerType.ACTION_ON_CALLBACK, ActionOnCallbackPower] |
+    [PowerType.ACTION_ON_DEATH, ActionOnDeathPower] |
+    [PowerType.ACTION_ON_ENTITY_USE, ActionOnEntityUsePower] |
+    [PowerType.ACTION_ON_HIT, ActionOnHitPower] |
+    [PowerType.ACTION_ON_ITEM_PICKUP, ActionOnItemPickupPower] |
+    [PowerType.ACTION_ON_ITEM_USE, ActionOnItemUsePower] |
+    [PowerType.ACTION_ON_LAND, ActionOnLandPower] |
+    [PowerType.ACTION_ON_WAKE_UP, ActionOnWakeUpPower] |
+    [PowerType.ACTION_OVER_TIME, ActionOverTimePower] |
+    [PowerType.ACTION_WHEN_DAMAGE_TAKEN, ActionWhenDamageTakenPower] |
+    [PowerType.ACTION_WHEN_HIT, ActionWhenHitPower] |
+    [PowerType.ACTIVE_SELF, ActiveSelfPower] |
+    [PowerType.ATTACKER_ACTION_WHEN_HIT, AttackerActionWhenHitPower] |
+    [PowerType.SELF_ACTION_ON_HIT, SelfActionOnHitPower] |
+    [PowerType.SELF_ACTION_ON_KILL, SelfActionOnKillPower] |
+    [PowerType.SELF_ACTION_WHEN_HIT, SelfActionWhenHitPower] |
+    [PowerType.TARGET_ACTION_ON_HIT, TargetActionOnHitPower] |
+    [PowerType.MODIFY_AIR_SPEED, ModifyAirSpeedPower] |
+    [PowerType.MODIFY_ATTRIBUTE, ModifyAttributePower] |
+    [PowerType.MODIFY_BLOCK_RENDER, ModifyBlockRenderPower] |
+    [PowerType.MODIFY_BREAK_SPEED, ModifyBreakSpeedPower] |
+    [PowerType.MODIFY_CAMERA_SUBMERSION, ModifyCameraSubmersionPower] |
+    [PowerType.MODIFY_CRAFTING, ModifyCraftingPower] |
+    [PowerType.MODIFY_DAMAGE_DEALT, ModifyDamageDealtPower] |
+    [PowerType.MODIFY_DAMAGE_TAKEN, ModifyDamageTakenPower] |
+    [PowerType.MODIFY_ENCHANTMENT_LEVEL, ModifyEnchantmentLevelPower] |
+    [PowerType.MODIFY_EXHAUSTION, ModifyExhaustionPower] |
+    [PowerType.MODIFY_FALLING, ModifyFallingPower] |
+    [PowerType.MODIFY_FLUID_RENDER, ModifyFluidRenderPower] |
+    [PowerType.MODIFY_FOOD, ModifyFoodPower] |
+    [PowerType.MODIFY_GRINDSTONE, ModifyGrindstonePower] |
+    [PowerType.MODIFY_HARVEST, ModifyHarvestPower] |
+    [PowerType.MODIFY_HEALING, ModifyHealingPower] |
+    [PowerType.MODIFY_INSOMNIA_TICKS, ModifyInsomniaTicksPower] |
+    [PowerType.MODIFY_JUMP, ModifyJumpPower] |
+    [PowerType.MODIFY_LAVA_SPEED, ModifyLavaSpeedPower] |
+    [PowerType.MODIFY_PLAYER_SPAWN, ModifyPlayerSpawnPower] |
+    [PowerType.MODIFY_PROJECTILE_DAMAGE, ModifyProjectileDamagePower] |
+    [PowerType.MODIFY_SLIPPERINESS, ModifySlipperinessPower] |
+    [PowerType.MODIFY_STATUS_EFFECT_AMPLIFIER, ModifyStatusEffectAmplifierPower] |
+    [PowerType.MODIFY_STATUS_EFFECT_DURATION, ModifyStatusEffectDurationPower] |
+    [PowerType.MODIFY_SWIM_SPEED, ModifySwimSpeedPower] |
+    [PowerType.MODIFY_VELOCITY, ModifyVelocityPower] |
+    [PowerType.MODIFY_XP_GAIN, ModifyXpGainPower] |
+    [PowerType.PREVENT_BEING_USED, PreventBeingUsedPower] |
+    [PowerType.PREVENT_BLOCK_PLACE, PreventBlockPlacePower] |
+    [PowerType.PREVENT_BLOCK_SELECTION, PreventBlockSelectionPower] |
+    [PowerType.PREVENT_BLOCK_USE, PreventBlockUsePower] |
+    [PowerType.PREVENT_DEATH, PreventDeathPower] |
+    [PowerType.PREVENT_ELYTRA_FLIGHT, PreventElytraFlightPower] |
+    [PowerType.PREVENT_ENTITY_COLLISION, PreventEntityCollisionPower] |
+    [PowerType.PREVENT_ENTITY_RENDER, PreventEntityRenderPower] |
+    [PowerType.PREVENT_ENTITY_USE, PreventEntityUsePower] |
+    [PowerType.PREVENT_FEATURE_RENDER, PreventFeatureRenderPower] |
+    [PowerType.PREVENT_GAME_EVENT, PreventGameEventPower] |
+    [PowerType.PREVENT_ITEM_PICKUP, PreventItemPickupPower] |
+    [PowerType.PREVENT_ITEM_USE, PreventItemUsePower] |
+    [PowerType.PREVENT_SLEEP, PreventSleepPower] |
+    [PowerType.PREVENT_SPRINTING, PreventSprintingPower];
+
+// Utility type to get the interface for a given PowerType
+export type PowerTypeToInterface<T extends PowerType> =
+    Extract<TypesToInterfaceMap, [T, any]> extends [T, infer I] ? I : never;
+
+// Function that takes a Power with unknown type (but with type set) and returns it as the correct interface
+export function castPower<T extends PowerType>(power: Power & { type: T }): PowerTypeToInterface<T> {
+    return power as PowerTypeToInterface<T>;
+}

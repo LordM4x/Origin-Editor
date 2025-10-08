@@ -1,0 +1,81 @@
+{
+    "$ref": "#/definitions/ResourcePower",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "Badge": {
+            "properties": {
+                "sprite": {
+                    "type": "string"
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "$ref": "#/definitions/BadgeType"
+                }
+            },
+            "type": "object"
+        },
+        "BadgeType": {
+            "enum": [
+                "origins:sprite",
+                "origins:recipe",
+                "origins:suffix",
+                "origins:prefix",
+                "origins:keybind"
+            ],
+            "type": "string"
+        },
+        "ResourcePower": {
+            "properties": {
+                "badges": {
+                    "items": {
+                        "$ref": "#/definitions/Badge"
+                    },
+                    "type": "array"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "hidden": {
+                    "type": "boolean"
+                },
+                "hud_render": {
+                    "properties": {
+                        "bar_index": {
+                            "type": "number"
+                        },
+                        "should_render": {
+                            "type": "boolean"
+                        },
+                        "sprite_location": {
+                            "type": "string"
+                        }
+                    },
+                    "type": "object"
+                },
+                "loading_priority": {
+                    "type": "number"
+                },
+                "max": {
+                    "type": "number"
+                },
+                "min": {
+                    "type": "number"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "start_value": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "resource",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

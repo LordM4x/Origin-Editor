@@ -1,0 +1,22 @@
+{
+    "$ref": "#/definitions/ChangeResourceEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ChangeResourceEntityAction": {
+            "properties": {
+                "change": {
+                    "type": "number"
+                },
+                "resource": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "change_resource",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

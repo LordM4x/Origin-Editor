@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+    "outDir": "./dist-schema-temp"
+  },
+  "include": ["src/classes/Origins/*.ts", "src/classes/expose.ts"]
+}

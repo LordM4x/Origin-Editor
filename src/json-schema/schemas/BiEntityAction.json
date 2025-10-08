@@ -1,0 +1,1415 @@
+{
+    "$ref": "#/definitions/BiEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "ActionOnSetEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/EntityAction"
+                },
+                "set": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "action_on_set",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ActorActionBiEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/EntityAction"
+                },
+                "type": {
+                    "const": "actor_action",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AddBlockBlockAction": {
+            "properties": {
+                "block": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "add_block",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AddToSetBiEntityAction": {
+            "properties": {
+                "set": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "add_to_set",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AddVelocityBiEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "add_velocity",
+                    "type": "string"
+                },
+                "x": {
+                    "type": "number"
+                },
+                "y": {
+                    "type": "number"
+                },
+                "z": {
+                    "type": "number"
+                }
+            },
+            "type": "object"
+        },
+        "AddVelocityEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "add_velocity",
+                    "type": "string"
+                },
+                "x": {
+                    "type": "number"
+                },
+                "y": {
+                    "type": "number"
+                },
+                "z": {
+                    "type": "number"
+                }
+            },
+            "type": "object"
+        },
+        "AddXpEntityAction": {
+            "properties": {
+                "levels": {
+                    "type": "number"
+                },
+                "points": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "add_xp",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ApplyEffectEntityAction": {
+            "properties": {
+                "amplifier": {
+                    "type": "number"
+                },
+                "duration": {
+                    "type": "number"
+                },
+                "effect": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "apply_effect",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AreaOfEffectBlockAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/BlockAction"
+                },
+                "radius": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "area_of_effect",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "AreaOfEffectEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/EntityAction"
+                },
+                "radius": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "area_of_effect",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BiEntityAction": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/AddToSetBiEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/AddVelocityBiEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/DamageBiEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/MountBiEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/RemoveFromSetBiEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/SetInLoveBiEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/TameBiEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ActorActionBiEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/InvertBiEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/TargetActionBiEntityAction"
+                }
+            ]
+        },
+        "BlockAction": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/AddBlockBlockAction"
+                },
+                {
+                    "$ref": "#/definitions/BonemealBlockAction"
+                },
+                {
+                    "$ref": "#/definitions/ExecuteCommandBlockAction"
+                },
+                {
+                    "$ref": "#/definitions/ExplodeBlockAction"
+                },
+                {
+                    "$ref": "#/definitions/ModifyBlockStateBlockAction"
+                },
+                {
+                    "$ref": "#/definitions/SetBlockBlockAction"
+                },
+                {
+                    "$ref": "#/definitions/SpawnEntityBlockAction"
+                },
+                {
+                    "$ref": "#/definitions/AreaOfEffectBlockAction"
+                },
+                {
+                    "$ref": "#/definitions/OffsetBlockAction"
+                }
+            ]
+        },
+        "BlockActionAtEntityAction": {
+            "properties": {
+                "block_action": {
+                    "$ref": "#/definitions/BlockAction"
+                },
+                "offset": {
+                    "items": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ],
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "type": {
+                    "const": "block_action_at",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "BonemealBlockAction": {
+            "properties": {
+                "type": {
+                    "const": "bonemeal",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ChangeResourceEntityAction": {
+            "properties": {
+                "change": {
+                    "type": "number"
+                },
+                "resource": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "change_resource",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ClearEffectEntityAction": {
+            "properties": {
+                "effect": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "clear_effect",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ConsumeItemAction": {
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "consume",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "CraftingTableEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "crafting_table",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DamageBiEntityAction": {
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "damage",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DamageEntityAction": {
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "damage",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DamageItemAction": {
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "damage",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DismountEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "dismount",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "DropInventoryEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "drop_inventory",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EmitGameEventEntityAction": {
+            "properties": {
+                "event": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "emit_game_event",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EnderChestEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "ender_chest",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "EntityAction": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/ActionOnSetEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/AddVelocityEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/AddXpEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ApplyEffectEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/AreaOfEffectEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/BlockActionAtEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ChangeResourceEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ClearEffectEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/CraftingTableEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/DamageEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/DismountEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/DropInventoryEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/EmitGameEventEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/EnderChestEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/EquippedItemActionEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ExecuteCommandEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ExhaustEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ExplodeEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ExtinguishEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/FeedEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/FireProjectileEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/GainAirEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/GiveEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/GrantAdvancementEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/GrantPowerEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/HealEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ModifyDeathTicksEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ModifyInventoryEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ModifyResourceEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ModifyStatEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/PassengerActionEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/PlaySoundEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/RandomTeleportEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/RaycastEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/RemovePowerEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ReplaceInventoryEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/RevokeAdvancementEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/RevokeAllPowersEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/RevokePowerEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/RidingActionEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/SelectorActionEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/SetFallDistanceEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/SetOnFireEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/SpawnEffectCloudEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/SpawnEntityEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/SpawnParticlesEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/SwingHandEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/ToggleEntityAction"
+                },
+                {
+                    "$ref": "#/definitions/TriggerCooldownEntityAction"
+                }
+            ]
+        },
+        "EquipmentSlot": {
+            "enum": [
+                "chest",
+                "feet",
+                "head",
+                "legs",
+                "mainhand",
+                "offhand"
+            ],
+            "type": "string"
+        },
+        "EquippedItemActionEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/ItemAction"
+                },
+                "equipment_slot": {
+                    "$ref": "#/definitions/EquipmentSlot"
+                },
+                "type": {
+                    "const": "equipped_item_action",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExecuteCommandBlockAction": {
+            "properties": {
+                "command": {
+                    "type": "string"
+                },
+                "permission_level": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "execute_command",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExecuteCommandEntityAction": {
+            "properties": {
+                "command": {
+                    "type": "string"
+                },
+                "permission_level": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "execute_command",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExhaustEntityAction": {
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "exhaust",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExplodeBlockAction": {
+            "properties": {
+                "create_fire": {
+                    "type": "boolean"
+                },
+                "damage_self": {
+                    "type": "boolean"
+                },
+                "destruction_type": {
+                    "enum": [
+                        "break",
+                        "destroy"
+                    ],
+                    "type": "string"
+                },
+                "power": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "explode",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExplodeEntityAction": {
+            "properties": {
+                "create_fire": {
+                    "type": "boolean"
+                },
+                "damage_self": {
+                    "type": "boolean"
+                },
+                "destruction_type": {
+                    "enum": [
+                        "break",
+                        "destroy"
+                    ],
+                    "type": "string"
+                },
+                "power": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "explode",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ExtinguishEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "extinguish",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FeedEntityAction": {
+            "properties": {
+                "food": {
+                    "type": "number"
+                },
+                "saturation": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "feed",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "FireProjectileEntityAction": {
+            "properties": {
+                "divergence": {
+                    "type": "number"
+                },
+                "entity_type": {
+                    "type": "string"
+                },
+                "speed": {
+                    "type": "number"
+                },
+                "tag": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "fire_projectile",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "GainAirEntityAction": {
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "gain_air",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "GiveEntityAction": {
+            "properties": {
+                "count": {
+                    "type": "number"
+                },
+                "item": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "give",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "GrantAdvancementEntityAction": {
+            "properties": {
+                "advancement": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "grant_advancement",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "GrantPowerEntityAction": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "grant_power",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HealEntityAction": {
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "heal",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "HolderActionItemAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/EntityAction"
+                },
+                "type": {
+                    "const": "holder_action",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "InvertBiEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/BiEntityAction"
+                },
+                "type": {
+                    "const": "invert",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ItemAction": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/ConsumeItemAction"
+                },
+                {
+                    "$ref": "#/definitions/DamageItemAction"
+                },
+                {
+                    "$ref": "#/definitions/HolderActionItemAction"
+                },
+                {
+                    "$ref": "#/definitions/MergeNBTItemAction"
+                },
+                {
+                    "$ref": "#/definitions/ModifyItemAction"
+                },
+                {
+                    "$ref": "#/definitions/RemoveEnchantmentItemAction"
+                }
+            ]
+        },
+        "MathOperation": {
+            "enum": [
+                "%",
+                "*",
+                "+",
+                "-",
+                "/"
+            ],
+            "type": "string"
+        },
+        "MergeNBTItemAction": {
+            "properties": {
+                "nbt": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "merge_nbt",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ModifyBlockStateBlockAction": {
+            "properties": {
+                "property": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "modify_block_state",
+                    "type": "string"
+                },
+                "value": {
+                    "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                    ]
+                }
+            },
+            "type": "object"
+        },
+        "ModifyDeathTicksEntityAction": {
+            "properties": {
+                "modifier": {
+                    "properties": {
+                        "operation": {
+                            "$ref": "#/definitions/MathOperation"
+                        },
+                        "value": {
+                            "type": "number"
+                        }
+                    },
+                    "type": "object"
+                },
+                "type": {
+                    "const": "modify_death_ticks",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ModifyInventoryEntityAction": {
+            "properties": {
+                "action": {
+                    "enum": [
+                        "add",
+                        "remove",
+                        "replace"
+                    ],
+                    "type": "string"
+                },
+                "amount": {
+                    "type": "number"
+                },
+                "item": {
+                    "type": "string"
+                },
+                "slot": {
+                    "enum": [
+                        "chest",
+                        "feet",
+                        "head",
+                        "legs",
+                        "mainhand",
+                        "offhand"
+                    ],
+                    "type": "string"
+                },
+                "type": {
+                    "const": "modify_inventory",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ModifyItemAction": {
+            "properties": {
+                "modifier": {
+                    "properties": {
+                        "operation": {
+                            "$ref": "#/definitions/MathOperation"
+                        },
+                        "value": {
+                            "type": "number"
+                        }
+                    },
+                    "type": "object"
+                },
+                "type": {
+                    "const": "modify",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ModifyResourceEntityAction": {
+            "properties": {
+                "modifier": {
+                    "properties": {
+                        "operation": {
+                            "$ref": "#/definitions/MathOperation"
+                        },
+                        "value": {
+                            "type": "number"
+                        }
+                    },
+                    "type": "object"
+                },
+                "resource": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "modify_resource",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ModifyStatEntityAction": {
+            "properties": {
+                "modifier": {
+                    "properties": {
+                        "operation": {
+                            "$ref": "#/definitions/MathOperation"
+                        },
+                        "value": {
+                            "type": "number"
+                        }
+                    },
+                    "type": "object"
+                },
+                "stat": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "modify_stat",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "MountBiEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "mount",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "OffsetBlockAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/BlockAction"
+                },
+                "offset": {
+                    "items": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ],
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "type": {
+                    "const": "offset",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PassengerActionEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/EntityAction"
+                },
+                "type": {
+                    "const": "passenger_action",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "PlaySoundEntityAction": {
+            "properties": {
+                "pitch": {
+                    "type": "number"
+                },
+                "sound": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "play_sound",
+                    "type": "string"
+                },
+                "volume": {
+                    "type": "number"
+                }
+            },
+            "type": "object"
+        },
+        "PositionType": {
+            "enum": [
+                "offset",
+                "origin"
+            ],
+            "type": "string"
+        },
+        "RandomTeleportEntityAction": {
+            "properties": {
+                "avoid_fluids": {
+                    "type": "boolean"
+                },
+                "max_radius": {
+                    "type": "number"
+                },
+                "min_radius": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "random_teleport",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RaycastEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/EntityAction"
+                },
+                "distance": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "raycast",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RemoveEnchantmentItemAction": {
+            "properties": {
+                "enchantment": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "remove_enchantment",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RemoveFromSetBiEntityAction": {
+            "properties": {
+                "set": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "remove_from_set",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RemovePowerEntityAction": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "remove_power",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ReplaceInventoryEntityAction": {
+            "properties": {
+                "count": {
+                    "type": "number"
+                },
+                "item": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "replace_inventory",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RevokeAdvancementEntityAction": {
+            "properties": {
+                "advancement": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "revoke_advancement",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RevokeAllPowersEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "revoke_all_powers",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RevokePowerEntityAction": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "revoke_power",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "RidingActionEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/EntityAction"
+                },
+                "type": {
+                    "const": "riding_action",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SelectorActionEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/EntityAction"
+                },
+                "target": {
+                    "$ref": "#/definitions/Target"
+                },
+                "type": {
+                    "const": "selector_action",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SetBlockBlockAction": {
+            "properties": {
+                "block": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "set_block",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SetFallDistanceEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "set_fall_distance",
+                    "type": "string"
+                },
+                "value": {
+                    "type": "number"
+                }
+            },
+            "type": "object"
+        },
+        "SetInLoveBiEntityAction": {
+            "properties": {
+                "duration": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "set_in_love",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SetOnFireEntityAction": {
+            "properties": {
+                "duration": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "set_on_fire",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SpawnEffectCloudEntityAction": {
+            "properties": {
+                "color": {
+                    "type": "number"
+                },
+                "duration": {
+                    "type": "number"
+                },
+                "effect": {
+                    "type": "string"
+                },
+                "radius": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "spawn_effect_cloud",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SpawnEntityBlockAction": {
+            "properties": {
+                "entity_type": {
+                    "type": "string"
+                },
+                "tag": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "spawn_entity",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SpawnEntityEntityAction": {
+            "properties": {
+                "entity_type": {
+                    "type": "string"
+                },
+                "position": {
+                    "properties": {
+                        "offset": {
+                            "items": [
+                                {
+                                    "type": "number"
+                                },
+                                {
+                                    "type": "number"
+                                },
+                                {
+                                    "type": "number"
+                                }
+                            ],
+                            "maxItems": 3,
+                            "minItems": 3,
+                            "type": "array"
+                        },
+                        "type": {
+                            "$ref": "#/definitions/PositionType"
+                        }
+                    },
+                    "type": "object"
+                },
+                "tag": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "spawn_entity",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SpawnParticlesEntityAction": {
+            "properties": {
+                "count": {
+                    "type": "number"
+                },
+                "particle": {
+                    "type": "string"
+                },
+                "speed": {
+                    "type": "number"
+                },
+                "spread": {
+                    "items": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ],
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                },
+                "type": {
+                    "const": "spawn_particles",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "SwingHandEntityAction": {
+            "properties": {
+                "hand": {
+                    "enum": [
+                        "mainhand",
+                        "offhand"
+                    ],
+                    "type": "string"
+                },
+                "type": {
+                    "const": "swing_hand",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "TameBiEntityAction": {
+            "properties": {
+                "type": {
+                    "const": "tame",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "Target": {
+            "enum": [
+                "other",
+                "self"
+            ],
+            "type": "string"
+        },
+        "TargetActionBiEntityAction": {
+            "properties": {
+                "action": {
+                    "$ref": "#/definitions/EntityAction"
+                },
+                "type": {
+                    "const": "target_action",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "ToggleEntityAction": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "toggle",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "TriggerCooldownEntityAction": {
+            "properties": {
+                "power": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "trigger_cooldown",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

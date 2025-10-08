@@ -19,16 +19,20 @@
     "build:win": "npm run build && electron-builder --win",
     "build:mac": "electron-vite build && electron-builder --mac",
     "build:linux": "electron-vite build && electron-builder --linux",
-    "build:start": "npm run build && npm run start"
+    "build:start": "npm run build && npm run start",
+    "prebuild": "npm run gen:schema",
+    "gen:schema": "node ./src/json-schema/generator.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.894.0",
     "@electron-toolkit/preload": "^3.0.2",
     "@electron-toolkit/utils": "^4.0.0",
+    "ajv": "^8.17.1",
     "electron-updater": "^6.3.9",
     "unzipper": "^0.12.3"
   },
   "devDependencies": {
+    "@apidevtools/json-schema-ref-parser": "^14.2.1",
     "@electron-toolkit/eslint-config-prettier": "^3.0.0",
     "@electron-toolkit/eslint-config-ts": "^3.0.0",
     "@electron-toolkit/tsconfig": "^1.0.1",
@@ -40,6 +44,7 @@
     "eslint-plugin-solid": "^0.14.5",
     "prettier": "^3.6.2",
     "solid-js": "^1.9.7",
+    "ts-json-schema-generator": "^2.4.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vite-plugin-solid": "^2.11.7"

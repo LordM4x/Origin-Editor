@@ -1,0 +1,44 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+        "pack": {
+            "properties": {
+                "description": {
+                    "anyOf": [
+                        {
+                            "properties": {
+                                "translate": {
+                                    "pattern": "^.*\\..*\\.\\$     \\{string\\}$",
+                                    "type": "string"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        {
+                            "type": "string"
+                        }
+                    ]
+                },
+                "pack_format": {
+                    "enum": [
+                        15,
+                        18,
+                        26,
+                        41,
+                        48,
+                        57,
+                        61,
+                        71,
+                        80,
+                        81,
+                        88
+                    ],
+                    "type": "number"
+                }
+            },
+            "type": "object"
+        }
+    },
+    "type": "object"
+}
+

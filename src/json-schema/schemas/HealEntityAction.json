@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/HealEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "HealEntityAction": {
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "type": {
+                    "const": "heal",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

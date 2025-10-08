@@ -1,0 +1,22 @@
+{
+    "$ref": "#/definitions/OriginCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "OriginCondition": {
+            "properties": {
+                "layer": {
+                    "type": "string"
+                },
+                "origin": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "origin",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

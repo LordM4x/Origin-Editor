@@ -1,0 +1,19 @@
+{
+    "$ref": "#/definitions/RemoveFromSetBiEntityAction",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "RemoveFromSetBiEntityAction": {
+            "properties": {
+                "set": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "remove_from_set",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

@@ -1,5 +1,5 @@
 import DatapackManager from "./Datapack"
-import { LootTable, MCFunction, PackMcMeta, Tag } from "../Origins/Common"
+import { Dictionary, LootTable, MCFunction, PackMcMeta, Tag } from "../Origins/Common"
 import fs, { mkdtemp } from "fs/promises"
 import path from "path"
 import unzipper from "unzipper"
@@ -56,13 +56,19 @@ export class DatapackManagerFS extends DatapackManager {
         let tNamespacePath = path.join(this.workingDirectoryPath, "data", namespaceFolder.name);
         this.datapack.data[tNamespace] = {};
 
-        let tOrigins: Array<Origin> = await this.readOrigins(path.join(tNamespacePath, "origins"));
-        let tPowers: Array<Power> = await this.readPowers(path.join(tNamespacePath, "powers"));
-        let tGlobalPowers: Array<Power> = await this.readPowers(path.join(tNamespacePath, "global_powers"));
-        let tFunctions: Array<MCFunction> = await this.readMCFunctions(path.join(tNamespacePath, "functions"));
-        let tAdvancements: Array<Advancement> = await this.readAdvancements(path.join(tNamespacePath, "advancements"));
-        let tLootTables: Array<LootTable> = await this.readLootTables(path.join(tNamespacePath, "loot_tables"));
-        let tTags: { [tagNamespace: string]: Tag[] } = await this.readTags(path.join(tNamespacePath, "tags"),);
+        let tOrigins: Dictionary<Origin> = await this.readOrigins(path.join(tNamespacePath, "origins"));
+        let tPowers: Dictionary<Power> = await this.readPowers(path.join(tNamespacePath, "powers"));
+        let tGlobalPowers: Dictionary<Power> = await this.readPowers(path.join(tNamespacePath, "global_powers"));
+        let tFunctions: Dictionary<MCFunction> = await this.readMCFunctions(path.join(tNamespacePath, "functions"));
+        let tAdvancements: Dictionary<Advancement> = await this.readAdvancements(path.join(tNamespacePath, "advancements"));
+        let tLootTables: Dictionary<LootTable> = await this.readLootTables(path.join(tNamespacePath, "loot_tables"));
+        let tTags: Dictionary<Dictionary<Tag>> = await this.readTags(path.join(tNamespacePath, "tags"));
+        // let tPowers: Array<Power> = await this.readPowers(path.join(tNamespacePath, "powers"));
+        // let tGlobalPowers: Array<Power> = await this.readPowers(path.join(tNamespacePath, "global_powers"));
+        // let tFunctions: Array<MCFunction> = await this.readMCFunctions(path.join(tNamespacePath, "functions"));
+        // let tAdvancements: Array<Advancement> = await this.readAdvancements(path.join(tNamespacePath, "advancements"));
+        // let tLootTables: Array<LootTable> = await this.readLootTables(path.join(tNamespacePath, "loot_tables"));
+        // let tTags: { [tagNamespace: string]: Tag[] } = await this.readTags(path.join(tNamespacePath, "tags"),);
 
         this.datapack.data[tNamespace].powers = tPowers;
         this.datapack.data[tNamespace].global_powers = tGlobalPowers;
@@ -162,108 +168,110 @@ export class DatapackManagerFS extends DatapackManager {
     console.error("Failed to load:", reason);
   }
 
-  async readOrigins(filePath: string): Promise<Array<Origin>> {
+  async readOrigins(filePath: string): Promise<Dictionary<Origin>> {
     if (!(await this.folderExists(filePath))) {
       console.log(`Parent folder does not exist: ${path.dirname(filePath)}`);
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tOriginFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
       if (tOriginFiles) {
-        let tOrigins: Array<Origin> = [];
+        let tOrigins: Dictionary<Origin> = {};
         for (let originFile of tOriginFiles) {
           let tOriginFile = await this.readJSONFile(path.join(filePath, originFile.name));
-          tOrigins.push(new Origin(tOriginFile));
+          tOrigins[originFile.name] = new Origin(tOriginFile);
         }
 
         return tOrigins;
       }
     }
 
-    return [];
+    return {};
   }
-  async readPowers(filePath: string): Promise<Array<Power>> {
+  async readPowers(filePath: string): Promise<Dictionary<Power>> {
     let tExists = await this.folderExists(filePath)
     if (!tExists) {
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tPowerFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
       if (tPowerFiles) {
-        let tPowers: Array<Power> = [];
+        let tPowers: Dictionary<Power> = {};
         for (let powerFile of tPowerFiles) {
           let tPowerFile = await this.readJSONFile(path.join(filePath, powerFile.name));
-          tPowers.push(parsePower(tPowerFile));
+          tPowers[powerFile.name] =parsePower(tPowerFile);
         }
         return tPowers;
       }
     }
-    return [];
+    return {};
 
   }
 
-  async readMCFunctions(filePath: string): Promise<Array<MCFunction>> {
+  async readMCFunctions(filePath: string): Promise<Dictionary<MCFunction>> {
     if (!(await this.folderExists(filePath))) {
       console.log(`Parent folder does not exist: ${path.dirname(filePath)} creating new directory`);
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tFunctionFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
       if (tFunctionFiles) {
-        let tFunctions: Array<MCFunction> = [];
+        let tFunctions: Dictionary<MCFunction> = {};
         for (let functionFile of tFunctionFiles) {
           let MCFunctionJson = await this.readJSONFile(path.join(filePath, functionFile.name));
-          tFunctions.push(MCFunctionJson as MCFunction);
+          tFunctions[functionFile.name] = MCFunctionJson as MCFunction;
         }
         return tFunctions;
       }
     }
-    return [];
+    return {};
   }
 
-  async readAdvancements(filePath: string): Promise<any> {
+  async readAdvancements(filePath: string): Promise<Dictionary<Advancement>> {
     if (!(await this.folderExists(filePath))) {
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tAdvancementFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
       if (tAdvancementFiles) {
-        let tAdvancements: Array<Advancement> = [];
+        let tAdvancements: Dictionary<Advancement> = {};
         for (let advancementFile of tAdvancementFiles) {
           let AdvancementJson = await this.readJSONFile(path.join(filePath, advancementFile.name));
-          tAdvancements.push(AdvancementJson as Advancement);
+          tAdvancements[advancementFile.name] = AdvancementJson as Advancement;
         }
         return tAdvancements;
       }
-      return [];
     }
+    return {};
   }
-  async readLootTables(filePath: string): Promise<Array<LootTable>> {
+  async readLootTables(filePath: string): Promise<Dictionary<LootTable>> {
     if (!(await this.folderExists(filePath))) {
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tLootTableFiles: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true });
       if (tLootTableFiles) {
-        let tLootTables: Array<LootTable> = [];
+        let tLootTables: Dictionary<LootTable> = {};
         for (let lootTableFile of tLootTableFiles) {
           let LootTableJson = await this.readJSONFile(path.join(filePath, lootTableFile.name));
-          tLootTables.push(LootTableJson as LootTable);
+          tLootTables[lootTableFile.name] = LootTableJson as LootTable;
         }
         return tLootTables;
       }
     }
-    return [];
+    return {};
   }
-  async readTags(filePath: string): Promise<{ [tagNamespace: string]: Tag[] }> {
+  async readTags(filePath: string): Promise<Dictionary<Dictionary<Tag>>> {
     if (!(await this.folderExists(filePath))) {
       fs.mkdir(path.dirname(filePath), { recursive: true });
     } else {
       let tTagTypeFolders: Array<Dirent> = await fs.readdir(filePath, { withFileTypes: true }).catch(() => []);
-      let tTags: { [tagNamespace: string]: Tag[] } = {};
+      let tTags: Dictionary<Dictionary<Tag>> = {};
       if (tTagTypeFolders) {
         for (let tagTypeFolder of tTagTypeFolders) {
           let tTagFiles: Array<Dirent> = await fs.readdir(path.join(filePath, tagTypeFolder.name), { withFileTypes: true }).catch(() => []);
           if (tTagFiles) {
-            tTags[tagTypeFolder.name] = [];
+            if (!tTags[tagTypeFolder.name]) {
+              tTags[tagTypeFolder.name] = {};
+            }
             for (let tagFile of tTagFiles) {
               let TagJson = await this.readJSONFile(path.join(filePath, tagTypeFolder.name, tagFile.name));
-              tTags[tagTypeFolder.name].push(TagJson as Tag);
+              tTags[tagTypeFolder.name][tagFile.name] = TagJson as Tag;
             }
           }
         }

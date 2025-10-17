@@ -20,7 +20,6 @@
     "build:mac": "electron-vite build && electron-builder --mac",
     "build:linux": "electron-vite build && electron-builder --linux",
     "build:start": "npm run build && npm run start",
-    "prebuild": "npm run gen:schema",
     "gen:schema": "node ./src/json-schema/generator.js"
   },
   "dependencies": {

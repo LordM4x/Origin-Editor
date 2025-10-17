@@ -172,7 +172,7 @@ export interface AreaOfEffectEntityAction extends Action<EntityActionType.AREA_O
 export interface BlockActionAtEntityAction extends Action<EntityActionType.BLOCK_ACTION_AT> {
     type: EntityActionType.BLOCK_ACTION_AT;
     block_action: BlockAction;
-    offset?: [number, number, number];
+    offset?: {x: number, y: number, z: number};
 }
 
 export interface ChangeResourceEntityAction extends Action<EntityActionType.CHANGE_RESOURCE> {
@@ -401,7 +401,7 @@ export interface SpawnEntityEntityAction extends Action<EntityActionType.SPAWN_E
     tag?: string;
     position?: {
         type: PositionType;
-        offset?: [number, number, number];
+        offset?: {x: number, y: number, z: number};
     };
 }
 
@@ -410,7 +410,7 @@ export interface SpawnParticlesEntityAction extends Action<EntityActionType.SPAW
     particle: string;
     count: number;
     speed: number;
-    spread: [number, number, number];
+    spread: {x: number, y: number, z: number};
 }
 
 export interface SwingHandEntityAction extends Action<EntityActionType.SWING_HAND> {
@@ -542,7 +542,7 @@ export interface AreaOfEffectBlockAction extends Action<BlockActionType.AREA_OF_
 
 export interface OffsetBlockAction extends Action<BlockActionType.OFFSET> {
     type: BlockActionType.OFFSET;
-    offset: [number, number, number];
+    offset: {x: number, y: number, z: number};
     action: BlockAction;
 }
 

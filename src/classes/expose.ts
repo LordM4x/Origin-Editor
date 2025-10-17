@@ -1,8 +1,4 @@
 // Action.ts
-export {
-    BiEntityActionType,
-    EntityActionType
-} from "./Origins/Action";
 export type {
     AddToSetBiEntityAction,
     AddVelocityBiEntityAction,
@@ -14,7 +10,6 @@ export type {
     ActorActionBiEntityAction,
     InvertBiEntityAction,
     TargetActionBiEntityAction,
-    BiEntityAction,
     ActionOnSetEntityAction,
     AddVelocityEntityAction,
     AddXpEntityAction,
@@ -51,11 +46,46 @@ export type {
     RaycastEntityAction,
     RemovePowerEntityAction,
     ReplaceInventoryEntityAction,
-    RevokeAdvancementEntityAction
+    RevokeAdvancementEntityAction,
+    RevokeAllPowersEntityAction,
+    RevokePowerEntityAction,
+    RidingActionEntityAction,
+    SelectorActionEntityAction,
+    SetFallDistanceEntityAction,
+    SetOnFireEntityAction,
+    SpawnEffectCloudEntityAction,
+    SpawnEntityEntityAction,
+    SpawnParticlesEntityAction,
+    SwingHandEntityAction,
+    ToggleEntityAction,
+    TriggerCooldownEntityAction,
+    AddBlockBlockAction,
+    BonemealBlockAction,
+    ExecuteCommandBlockAction,
+    ExplodeBlockAction,
+    ModifyBlockStateBlockAction,
+    SetBlockBlockAction,
+    SpawnEntityBlockAction,
+    AreaOfEffectBlockAction,
+    OffsetBlockAction,
+    ConsumeItemAction,
+    DamageItemAction,
+    HolderActionItemAction,
+    MergeNBTItemAction,
+    ModifyItemAction,
+    RemoveEnchantmentItemAction,
+    AndMetaAction,
+    ChanceMetaAction,
+    ChoiceMetaAction,
+    DelayMetaAction,
+    IfElseListMetaAction,
+    IfElseMetaAction,
+    NothingMetaAction,
+    SideMetaAction
 } from "./Origins/Action";
 
 // Advancement.ts
-export type { Advancement } from "./Origins/Advancement";
+export type Advancement = string;
 
 // Badge.ts
 export { BadgeType } from "./Origins/Badge";
@@ -65,9 +95,6 @@ export type { Badge } from "./Origins/Badge";
 export type { Tag, PackMcMeta } from "./Origins/Common";
 
 // Condition.ts
-export {
-    EntityConditionType
-} from "./Origins/Condition";
 export type {
     AbilityCondition,
     AdvancementCondition,
@@ -118,7 +145,112 @@ export type {
     PowerActiveCondition,
     PowerTypeCondition,
     PowerCondition,
-    PredicateCondition
+    PredicateCondition,
+    RaycastCondition,
+    RelativeHealthCondition,
+    ResourceCondition,
+    EntityRidingRecursiveCondition,
+    EntityRidingRootCondition,
+    EntityRidingCondition,
+    SaturationLevelCondition,
+    ScoreboardCondition,
+    SetSizeCondition,
+    SneakingCondition,
+    SprintingCondition,
+    StatusEffectCondition,
+    SubmergedInCondition,
+    SwimmingCondition,
+    TamedCondition,
+    TimeOfDayCondition,
+    UsingEffectiveToolCondition,
+    UsingItemCondition,
+    XpLevelsCondition,
+    XpPointsCondition,
+    AttackTargetCondition,
+    AttackerCondition,
+    CanSeeCondition,
+    DistanceCondition,
+    InSetCondition,
+    OwnerCondition,
+    RelativeRotationCondition,
+    RidingRecursiveCondition,
+    RidingRootCondition,
+    RidingCondition,
+    ActorCondition,
+    BothCondition,
+    EitherCondition,
+    EqualCondition,
+    InvertCondition,
+    TargetCondition,
+    UndirectedCondition,
+    AdjacentBlockCondition,
+    AttachableBlockCondition,
+    BlastResistanceBlockCondition,
+    BlockEntityBlockCondition,
+    BlockStateBlockCondition,
+    BlockBlockCondition,
+    CommandBlockCondition,
+    DistanceFromCoordinatesBlockCondition,
+    ExposedToSkyBlockCondition,
+    FluidBlockCondition,
+    HardnessBlockCondition,
+    HeightBlockCondition,
+    InTagBlockCondition,
+    LightBlockingBlockCondition,
+    LightLevelBlockCondition,
+    MovementBlockingBlockCondition,
+    NBTBlockCondition,
+    ReplaceableBlockCondition,
+    SlipperinessBlockCondition,
+    WaterLoggableBlockCondition,
+    AlwaysTrueBiomeCondition,
+    AndBiomeCondition,
+    BiomeBiomeCondition,
+    BlockInRadiusBiomeCondition,
+    BrightnessBiomeCondition,
+    CategoryBiomeCondition,
+    DistanceFromCoordinatesBiomeCondition,
+    ElevationBiomeCondition,
+    FluidBiomeCondition,
+    HeightBiomeCondition,
+    InTagBiomeCondition,
+    LightLevelBiomeCondition,
+    OrBiomeCondition,
+    PrecipitationBiomeCondition,
+    TemperatureBiomeCondition,
+    ProjectileDamageCondition,
+    TypeDamageCondition,
+    InTagDamageCondition,
+    NameDamageCondition,
+    AmountDamageCondition,
+    AttackerDamageCondition,
+    EmptyFluidCondition,
+    InTagFluidCondition,
+    StillFluidCondition,
+    AmountItemCondition,
+    ArmorValueItemCondition,
+    DurabilityItemCondition,
+    EmptyItemCondition,
+    EnchantableItemCondition,
+    EnchantmentItemCondition,
+    FireproofItemCondition,
+    FoodItemCondition,
+    FuelItemCondition,
+    HarvestLevelItemCondition,
+    HasPowerItemCondition,
+    IngredientItemCondition,
+    IsDamageableItemCondition,
+    IsEquippableItemCondition,
+    MeatItemCondition,
+    NBTItemCondition,
+    PowerCountItemCondition,
+    RelativeDurabilityItemCondition,
+    SmeltableItemCondition,
+    AndMetaCondition,
+    ChanceMetaCondition,
+    ConstantMetaCondition,
+    NotMetaCondition,
+    OrMetaCondition
 } from "./Origins/Condition";
 
 // GlobalPowerSet.ts
@@ -128,7 +260,22 @@ export { GlobalPowerSet } from "./Origins/GlobalPowerSet";
 export { Layer } from "./Origins/Layer";
 
 // Origin.ts
-export { Origin, Upgrade } from "./Origins/Origin";
+export type Origin= {
+    powers: Array<string>;
+    icon: string;
+    unchoosable: boolean; //True if not choosable in the origin selection screen
+    order: number; //Order in the origin selection screen
+    impact: number //between 0-3, 0 being the least impactful, 3 being the most impactful
+    name: string; //Displayname of the Origin
+    description: string; //Description of the Origin
+    upgrades: Array<Upgrade>; //Upgrades for the origin
+    loadingPriority: number;
+}
+export type Upgrade = {
+    advancement: string; //Condition for the upgrade to be applied (Advancement Identifier is in the JSON)
+    origin: string; //The origin to upgrade to as identifier
+    announcement: string;
+}
 
 // Power.ts
 export {
@@ -186,5 +333,68 @@ export type {
     ToggleNightVisionPower,
     TogglePower,
     TooltipPower,
-    WalkOnFluidPower
+    WalkOnFluidPower,
+    ActionOnBeingUsedPower,
+    ActionOnBlockBreakPower,
+    ActionOnBlockPlacePower,
+    ActionOnBlockUsePower,
+    ActionOnCallbackPower,
+    ActionOnDeathPower,
+    ActionOnEntityUsePower,
+    ActionOnHitPower,
+    ActionOnItemPickupPower,
+    ActionOnItemUsePower,
+    ActionOnLandPower,
+    ActionOnWakeUpPower,
+    ActionOverTimePower,
+    ActionWhenDamageTakenPower,
+    ActionWhenHitPower,
+    ActiveSelfPower,
+    AttackerActionWhenHitPower,
+    SelfActionOnHitPower,
+    SelfActionOnKillPower,
+    SelfActionWhenHitPower,
+    TargetActionOnHitPower,
+    ModifyAirSpeedPower,
+    ModifyAttributePower,
+    ModifyBlockRenderPower,
+    ModifyBreakSpeedPower,
+    ModifyCameraSubmersionPower,
+    ModifyCraftingPower,
+    ModifyDamageDealtPower,
+    ModifyDamageTakenPower,
+    ModifyEnchantmentLevelPower,
+    ModifyExhaustionPower,
+    ModifyFallingPower,
+    ModifyFluidRenderPower,
+    ModifyFoodPower,
+    ModifyGrindstonePower,
+    ModifyHarvestPower,
+    ModifyHealingPower,
+    ModifyInsomniaTicksPower,
+    ModifyJumpPower,
+    ModifyLavaSpeedPower,
+    ModifyPlayerSpawnPower,
+    ModifyProjectileDamagePower,
+    ModifySlipperinessPower,
+    ModifyStatusEffectAmplifierPower,
+    ModifyStatusEffectDurationPower,
+    ModifySwimSpeedPower,
+    ModifyVelocityPower,
+    ModifyXpGainPower,
+    PreventBeingUsedPower,
+    PreventBlockPlacePower,
+    PreventBlockSelectionPower,
+    PreventBlockUsePower,
+    PreventDeathPower,
+    PreventElytraFlightPower,
+    PreventEntityCollisionPower,
+    PreventEntityRenderPower,
+    PreventEntityUsePower,
+    PreventFeatureRenderPower,
+    PreventGameEventPower,
+    PreventItemPickupPower,
+    PreventItemUsePower,
+    PreventSleepPower,
+    PreventSprintingPower
 } from "./Origins/Power";

@@ -27,6 +27,8 @@ export type AttributeModifierTypes  = "addition" | "multiply_base" | "multiply_t
 // Core Minecraft types
 export type NamespacedID = `${string}:${string}`
 
+export type Dictionary<T> = { [key: string]: T };
+
  
  // JSON content types
 export type JSONObject = { [key: string]: any }

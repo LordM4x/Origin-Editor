@@ -1,0 +1,51 @@
+{
+    "$ref": "#/definitions/RelativeRotationCondition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {
+        "Comparison": {
+            "enum": [
+                "!=",
+                "<",
+                "<=",
+                "==",
+                ">",
+                ">=",
+                "equals"
+            ],
+            "type": "string"
+        },
+        "RelativeRotationCondition": {
+            "properties": {
+                "actor_rotation": {
+                    "type": "string"
+                },
+                "axes": {
+                    "items": {
+                        "enum": [
+                            "x",
+                            "y",
+                            "z"
+                        ],
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "compare_to": {
+                    "type": "number"
+                },
+                "comparison": {
+                    "$ref": "#/definitions/Comparison"
+                },
+                "target_rotation": {
+                    "type": "string"
+                },
+                "type": {
+                    "const": "relative_rotation",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    }
+}
+

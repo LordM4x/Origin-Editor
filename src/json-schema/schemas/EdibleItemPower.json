@@ -171,20 +171,18 @@
                     "$ref": "#/definitions/BlockAction"
                 },
                 "offset": {
-                    "items": [
-                        {
+                    "properties": {
+                        "x": {
                             "type": "number"
                         },
-                        {
+                        "y": {
                             "type": "number"
                         },
-                        {
+                        "z": {
                             "type": "number"
                         }
-                    ],
-                    "maxItems": 3,
-                    "minItems": 3,
-                    "type": "array"
+                    },
+                    "type": "object"
                 },
                 "type": {
                     "const": "block_action_at",
@@ -1075,20 +1073,18 @@
                     "$ref": "#/definitions/BlockAction"
                 },
                 "offset": {
-                    "items": [
-                        {
+                    "properties": {
+                        "x": {
                             "type": "number"
                         },
-                        {
+                        "y": {
                             "type": "number"
                         },
-                        {
+                        "z": {
                             "type": "number"
                         }
-                    ],
-                    "maxItems": 3,
-                    "minItems": 3,
-                    "type": "array"
+                    },
+                    "type": "object"
                 },
                 "type": {
                     "const": "offset",
@@ -1346,20 +1342,18 @@
                 "position": {
                     "properties": {
                         "offset": {
-                            "items": [
-                                {
+                            "properties": {
+                                "x": {
                                     "type": "number"
                                 },
-                                {
+                                "y": {
                                     "type": "number"
                                 },
-                                {
+                                "z": {
                                     "type": "number"
                                 }
-                            ],
-                            "maxItems": 3,
-                            "minItems": 3,
-                            "type": "array"
+                            },
+                            "type": "object"
                         },
                         "type": {
                             "$ref": "#/definitions/PositionType"
@@ -1389,20 +1383,18 @@
                     "type": "number"
                 },
                 "spread": {
-                    "items": [
-                        {
+                    "properties": {
+                        "x": {
                             "type": "number"
                         },
-                        {
+                        "y": {
                             "type": "number"
                         },
-                        {
+                        "z": {
                             "type": "number"
                         }
-                    ],
-                    "maxItems": 3,
-                    "minItems": 3,
-                    "type": "array"
+                    },
+                    "type": "object"
                 },
                 "type": {
                     "const": "spawn_particles",

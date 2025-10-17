@@ -184,7 +184,8 @@ const TYPES = [
 "ToggleNightVisionPower",
 "TogglePower",
 "TooltipPower",
-"WalkOnFluidPower"
+"WalkOnFluidPower",
+"RelativeRotationCondition"
 ];
 
 const outDir = path.resolve(__dirname, "schemas");
@@ -192,8 +193,8 @@ if (!fs.existsSync(outDir)) fs.mkdirSync(outDir);
 
 TYPES.forEach(type => {
   const outFile = path.join(outDir, `${type}.json`);
-  console.log(`Generating schema for type: ${type}`);
-  console.log(`Output file: ${outFile}`);
+  const index = TYPES.indexOf(type) + 1;
+  console.log(`Generating schema for type (${index}/${TYPES.length}): ${type}`);
   execSync(
     `npx typescript-json-schema schema.tsconfig.json ${type} --refs --topRef --out ${outFile}`,
     { stdio: "inherit" }

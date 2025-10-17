@@ -1,4 +1,5 @@
 @import './base.css';
+@import './forms.css';
 
 .editor-super-container {
   display: flex;
@@ -8,9 +9,8 @@
   height: 100vh;
   margin: 0;
   padding: 0;
-  /*overflow: hidden; /* Prevent any scrolling on the main container */
+  overflow: hidden;
 }
-
 .editor-explorer-container {
   flex-grow: 1;
   background-color: #102B3F;
@@ -29,7 +29,7 @@
   flex-grow: 2;
   background-color: #062726;
   color: #E0E0E0;
-  padding: 20px;
+  padding: 0 10%;
   box-sizing: border-box;
   border-right: 2px solid #E2CFEA; /* New border color */
   overflow-y: auto; /* Scroll only if content overflows */

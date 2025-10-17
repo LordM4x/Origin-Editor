@@ -1,8 +1,7 @@
 import { Advancement } from "./Advancement";
-import { Power } from "./Power";
 
 export class Origin {
-    powers: Array<Power>; //List of powers granted by the origin
+    powers: Array<string>; //List of powers granted by the origin
     icon: string;
     unchoosable: boolean; //True if not choosable in the origin selection screen
     private order: number; //Order in the origin selection screen

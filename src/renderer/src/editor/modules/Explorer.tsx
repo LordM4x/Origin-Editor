@@ -5,6 +5,7 @@ import { Power } from "@classes/Origins/Power";
 import { Component, JSX } from "solid-js";
 import fileIcon from '@assets/file-editing-one.svg';
 import arrow from '@assets/arrow.svg';
+import { Dictionary } from "@classes/Origins/Common";
 
 export interface ExplorerProps {
     datapackManager: DatapackManager;
@@ -56,15 +57,15 @@ const Explorer:Component<ExplorerProps> = (props: ExplorerProps) => {
                 let tFiles: JSX.Element[] = [];
                 switch (dataType) {
                     case "origins": {
-                        let tOrigins = tNamespace["origins"] as Array<Origin>;
-                        for (let origin of tOrigins) {
+                        let tOrigins = tNamespace["origins"] as Dictionary<Origin>;
+                        for (let origin of Object.values(tOrigins)) {
                             tFiles.push(getFileHTML(origin.name + ".json", ["data", key, "origins", origin.name + ".json"]));
                         }
                         break;
                     }
                     case "powers": {
-                        let tPowers = tNamespace["powers"] as Array<Power>;
-                        for (let power of tPowers) {
+                        let tPowers = tNamespace["powers"] as Dictionary<Power>;
+                        for (let power of Object.values(tPowers)) {
                             tFiles.push(getFileHTML(power.name + ".json", ["data", key, "powers", power.name + ".json"]));
                         }
                         break;

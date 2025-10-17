@@ -1,4 +1,4 @@
-import { JSONObject, LootTable, MCFunction, PackMcMeta, Predicate, Recipe, Tag } from "../Origins/Common"
+import { JSONObject, LootTable, MCFunction, PackMcMeta, Predicate, Recipe, Tag, Dictionary } from '../Origins/Common';
 import { Origin } from "../Origins/Origin"
 import { Power } from "../Origins/Power"
 import { Advancement } from "../Origins/Advancement"
@@ -11,21 +11,21 @@ export interface DatapackData {
       origin_layers?: Layer[]
     }
     [namespace: string]: {
-      origins?: Origin[]
-      powers?: Power[]
-      global_powers?: Power[]
-      advancements?: Advancement[]
-      functions?: MCFunction[]
-      loot_tables?: LootTable[]
-      predicates?: Predicate[]
-      recipes?: Recipe[]
-      structures?: Buffer[]
+      origins?: Dictionary<Origin>
+      powers?: Dictionary<Power>
+      global_powers?: Dictionary<Power>
+      advancements?: Dictionary<Advancement>
+      functions?: Dictionary<MCFunction>
+      loot_tables?: Dictionary<LootTable>
+      predicates?: Dictionary<Predicate>
+      recipes?: Dictionary<Recipe>
+      structures?: Dictionary<Buffer>
       tags?: {
-        blocks?: Tag[]
-        entity_types?: Tag[]
-        fluids?: Tag[]
-        functions?: Tag[]
-        items?: Tag[]
+        blocks?: Dictionary<Tag>
+        entity_types?: Dictionary<Tag>
+        fluids?: Dictionary<Tag>
+        functions?: Dictionary<Tag>
+        items?: Dictionary<Tag>
       },
       [customPath: string]: any
     }
@@ -91,7 +91,7 @@ export default class DatapackManager {
     if (!this.datapack.data[namespace]) {
       this.datapack.data[namespace] = {}
     }
-    this.datapack.data[namespace].functions ??= []
+    this.datapack.data[namespace].functions ??= {}
     this.datapack.data[namespace].functions[path] = commands
   }
   
@@ -167,26 +167,26 @@ export default class DatapackManager {
   }
   
   // Get all nodes of a specific type
-  getAllAdvancements(namespace: string): JSONObject[] | undefined {
+  getAllAdvancements(namespace: string): Dictionary<JSONObject> | undefined {
     return this.datapack.data[namespace]?.advancements
   }
   
-  getAllFunctions(namespace: string): MCFunction[] | undefined {
+  getAllFunctions(namespace: string): Dictionary<MCFunction> | undefined {
     return this.datapack.data[namespace]?.functions
   }
   
-  getAllLootTables(namespace: string): LootTable[] | undefined {
+  getAllLootTables(namespace: string): Dictionary<LootTable> | undefined {
     return this.datapack.data[namespace]?.loot_tables
   }
 
 
-getAllTags(namespace: string): { [type: string]: Tag[] };
-getAllTags(namespace: string, type: 'blocks' | 'entity_types' | 'fluids' | 'functions' | 'items'): Tag[];
+getAllTags(namespace: string): Dictionary<Dictionary<Tag>>;
+getAllTags(namespace: string, type: 'blocks' | 'entity_types' | 'fluids' | 'functions' | 'items'): Dictionary<Tag>;
 
-getAllTags(namespace: string, type?: 'blocks'|'entity_types'|'fluids'|'functions'|'items'): { [type: string]: Tag[] } | Tag[] {
+getAllTags(namespace: string, type?: 'blocks'|'entity_types'|'fluids'|'functions'|'items'): Dictionary<Tag> | Dictionary<Dictionary<Tag>> {
     const tTags = this.datapack.data[namespace]?.tags ?? {};
     if (type) {
-        return tTags[type] ?? [];
+        return tTags[type] ?? {};
     } else {
         return tTags;
     }

@@ -1,5 +1,3 @@
-import { Advancement } from "./Advancement";
-
 export class Origin {
     powers: Array<string>; //List of powers granted by the origin
     icon: string;
@@ -41,12 +39,12 @@ export class Origin {
 }
 
 export class Upgrade {
-    advancement: Advancement; //Condition for the upgrade to be applied (Advancement Identifier is in the JSON)
+    advancement: string; //Condition for the upgrade to be applied (Advancement Identifier is in the JSON)
     origin: string; //The origin to upgrade to as identifier
     announcement: string; //Announcement message when the upgrade is applied
 
     constructor() {
-        this.advancement = {} as Advancement;
+        this.advancement = "";
         this.origin = "";
         this.announcement = "";
     }

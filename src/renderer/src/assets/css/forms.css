@@ -69,3 +69,37 @@
   height: 1.5rem;
 
 }
+
+.multiInput-RemoveButton{
+  background-color: #661111;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  width: 2rem;
+  height: 2rem;
+}
+
+.multiInput-Item{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.upgradeInput-Container{
+  display: flex;
+  flex-direction: row;
+  padding-right: 1rem;
+  gap: 0.5rem;
+  max-width: 18rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.upgradeInput-Container > div {
+  border: rgba(255, 255, 255, 0.2) 1px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 16.5rem;
+  padding : 0.5rem;
+  border-radius: 4px;
+}

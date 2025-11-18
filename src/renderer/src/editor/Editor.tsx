@@ -1,16 +1,17 @@
-import { Component, onMount, createSignal } from "solid-js";
+import { Component, onMount, createSignal, JSXElement } from "solid-js";
 import { render } from "solid-js/web";
 import DatapackManager, { DatapackData } from "@classes/datapack/Datapack";
 import { IpcRendererEvent } from 'electron';
 import "../assets/css/editor.css"
 import Docs from "./modules/Docs";
 import Explorer from "./modules/Explorer";
-import { FileParams } from "./modules/GeneratedForm";
 import { Origin } from "@classes/Origins/Origin";
 import { Layer } from "@classes/Origins/Layer";
-import { Power } from "@classes/Origins/Power";
+import { Power, PowerType } from "@classes/Origins/Power";
 import { Advancement } from "@classes/Origins/Advancement";
 import OriginForm from "./modules/forms/OriginForm";
+import PowerForm from "./modules/forms/PowerForm";
+import { castPower } from '../../../classes/Origins/Power';
 
 
 const EditorWindowComponent:Component = () => {
@@ -63,20 +64,45 @@ const EditorWindowComponent:Component = () => {
     console.log("file data:", fileParams());
   }
 
-    
+  let tEditorElements: Array<JSXElement> = [];
+	tEditorElements.push(<div class="editor-explorer-container"> <Explorer datapackManager={dpm()} onFileClicked={handleFileClick} /></div>);
+
+  let tPower: Power | undefined;
+  let tCastPower: ReturnType<typeof castPower> | undefined;
+
+  switch (fileParams().type) {
+    case "origin":
+      tEditorElements.push(<div class="editor-editor-container">{fileParams().content && <OriginForm origin={fileParams().content as Origin} />}</div>);
+      break;
+    case "layer":
+      //tEditorElements.push(<div class="editor-editor-container">{fileParams().content && <LayerForm layer={fileParams().content as Layer} />}</div>);
+      break;
+    case "power":
+      tPower = fileParams().content as Power | undefined;
+      if (tPower?.type) {
+        tCastPower = castPower(tPower as Power & { type: PowerType });
+        tEditorElements.push(<div class="editor-editor-container"><PowerForm power={tCastPower} /></div>);
+      }
+      break;
+  }
+
+	tEditorElements.push(<div class="editor-docs-container">
+		<Docs />
+	</div>);
 
   return (
     <div class="editor-super-container">
-      <div class="editor-explorer-container"> <Explorer datapackManager={dpm()} onFileClicked={handleFileClick} /></div>
-      <div class="editor-editor-container">{fileParams().content && <OriginForm origin={fileParams().content as Origin} />}</div>
-      <div class="editor-docs-container">
-        <Docs />
-      </div>
+      {tEditorElements}
     </div>
   );
 }
 
-
+export type FileParams = {
+    // To detect the fucking fuck fuck file type
+    type: "origin" | "power" | "advancement" | "layer",
+    name: string,
+    content: Origin | Power | Advancement | Layer | undefined
+  }
 
 export default EditorWindowComponent;
 

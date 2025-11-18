@@ -281,4 +281,9 @@ export class DatapackManagerFS extends DatapackManager {
     }
     return {};
   }
+
+	async saveFile(filePath: string, data: Object): Promise<void> {
+		let tDataString = JSON.stringify(data, null, 4);
+		fs.writeFile(path.join(this.workingDirectoryPath, filePath), tDataString);
+	}
 }

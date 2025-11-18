@@ -1405,6 +1405,8 @@ export type PreventPower =
     | PreventSprintingPower;
 //#endregion
 
+export type AnyPower = RegularPower | ActionPower | ModifyPower | PreventPower;
+
 // Mapping type: tuple union of [PowerType, Interface]
 export type TypesToInterfaceMap = 
     [PowerType.ATTRIBUTE_MODIFY_TRANSFER, AttributeModifyTransferPower] |

@@ -1,11 +1,11 @@
 import { app, shell, BrowserWindow, ipcMain, Menu, dialog } from 'electron'
-import path, { join } from 'path'
+import path, { join } from 'node:path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 
-import fs from 'fs';
-import os from 'os';
+import fs from 'node:fs';
+import os from 'node:os';
 import EditorWindowManager, { EditorWindow } from '../classes/EditorWindowManager';
-import { randomUUID } from 'crypto';
+import { randomUUID } from 'node:crypto';
 import unzipper from 'unzipper';
 import { DatapackManagerFS } from '../classes/datapack/DatapackFS';
 
@@ -15,17 +15,17 @@ let editorWindowManager: EditorWindowManager = new EditorWindowManager();
 
 function createWindow(): void {
   // Create the browser window.
-  mainWindow = new BrowserWindow({
-    title: 'Origin Datapack Maker',
-    width: 900,
-    height: 670,
-      webPreferences: {
-      preload: path.join(__dirname, '../preload/index.js'),
-      sandbox: false,
-    },
-    icon: path.join(__dirname, '../../build/icon.png'),
-  }
-  );
+
+	mainWindow = new BrowserWindow({
+		title: 'Origin Datapack Maker',
+		width: 1280,
+		height: 720,
+		webPreferences: {
+			preload: path.join(__dirname, '../preload/index.js'),
+			sandbox: false,
+		},
+		icon: path.join(__dirname, '../../build/icon.png'),
+	});
   mainWindow.setMenu(getBaseWindowMenuBar());
 
   
@@ -59,6 +59,10 @@ async function newEditorWindow(filePath: string, name: string): Promise<void> {
   let tDatapackManager = new DatapackManagerFS();
   tDatapackManager.loadDatapackFromPath(filePath);
   let tEditorWindow: EditorWindow = new EditorWindow(tDatapackManager);
+	ipcMain.addListener("saveFile", async (event, filePath: string, data: Object) => {
+		await tDatapackManager.saveFile(filePath, data);
+		event.returnValue = true;
+	});
 
 
   if (process.env.VITE_DEV_SERVER_URL) {
